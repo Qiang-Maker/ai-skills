@@ -1,4 +1,4 @@
-# AI Skills 集合
+# 产品体检手册
 
 给 AI 产品做体检的 39 份 Skill：站点 SEO/GEO、审美、交互、成本、RAG、Agent 工程、协作规则。
 

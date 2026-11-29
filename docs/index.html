@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Skills 手册 · 39 份给 AI 产品做体检的 Skill</title>
+<title>产品体检手册 · 39 份给 AI 产品做体检的 Skill</title>
 <meta name="description" content="39 份可直接交给 Coding Agent 执行的审计 Skill：先扫描项目，再按清单逐项给证据，能改的直接改。覆盖 SEO/GEO、审美、交互、Token 成本、RAG、Agent 工程与协作规则。">
-<meta property="og:title" content="AI Skills 手册">
+<meta property="og:title" content="产品体检手册">
 <meta property="og:description" content="39 份给 AI 产品做体检的 Skill，拷目录即用。">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fbfbf8' stroke='%23111a20' stroke-width='3'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='24' font-weight='700' fill='%23111a20' text-anchor='middle'%3EAI%3C/text%3E%3C/svg%3E">
@@ -45,7 +45,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* topbar */
 .topbar{
   position:sticky;top:0;z-index:40;height:72px;display:flex;align-items:center;
-  background:rgba(251,251,248,.86);backdrop-filter:blur(14px);
+  background:rgba(251,251,248,.97);backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line);
 }
 .topbar .wrap{display:flex;align-items:center;gap:var(--sp-5);height:100%}
@@ -112,8 +112,9 @@ h1 em{font-style:normal;background:linear-gradient(transparent 64%,var(--signal)
 .btn.done{background:var(--ink);border-color:var(--ink);color:#fff}
 
 /* controls */
-.controls{position:sticky;top:72px;z-index:30;background:rgba(251,251,248,.94);
-  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.controls{position:sticky;top:72px;z-index:30;background:rgba(251,251,248,.97);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .2s ease}
+.controls.scrolled{box-shadow:0 12px 28px -26px rgba(17,26,32,.75)}
 .controls .wrap{display:flex;align-items:center;gap:var(--sp-4);padding:var(--sp-4) 0;flex-wrap:wrap}
 .search{position:relative;flex:1 1 280px;max-width:420px}
 .search input{width:100%;padding:var(--sp-3) var(--sp-4) var(--sp-3) var(--sp-7);border:1px solid var(--line-strong);border-radius:var(--r-sm);
@@ -127,9 +128,11 @@ h1 em{font-style:normal;background:linear-gradient(transparent 64%,var(--signal)
 .count{margin-left:auto;font:500 var(--fs-11)/1 var(--mono);letter-spacing:.12em;color:var(--muted)}
 
 /* masonry list */
-main{padding:var(--sp-7) 0 var(--sp-9)}
+main{padding:var(--sp-7) 0 var(--sp-9);scroll-margin-top:180px}
 .masonry{display:flex;gap:var(--sp-4);align-items:flex-start}
 .mcol{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:var(--sp-4)}
+.card{animation:cardIn .3s ease both}
+@keyframes cardIn{from{opacity:0}to{opacity:1}}
 @media(max-width:640px){.masonry{display:block}}
 
 .card{position:relative;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-5) var(--sp-5) var(--sp-4);
@@ -193,7 +196,7 @@ footer{padding:var(--sp-8) 0 var(--sp-9)}
 
 /* back to top */
 .to-top{position:fixed;right:26px;bottom:26px;z-index:50;width:40px;height:40px;
-  border:1px solid var(--line-strong);background:rgba(251,251,248,.94);backdrop-filter:blur(8px);
+  border:1px solid var(--line-strong);background:rgba(251,251,248,.97);backdrop-filter:blur(8px);
   display:grid;place-items:center;opacity:0;pointer-events:none;transform:translateY(8px);transition:.2s}
 .to-top.on{opacity:1;pointer-events:auto;transform:none}
 .to-top:hover{border-color:var(--ink)}
@@ -233,7 +236,7 @@ footer{padding:var(--sp-8) 0 var(--sp-9)}
 .reader.on{opacity:1;pointer-events:auto;transform:none}
 .reader:focus{outline:none}
 .r-bar{flex:none;height:64px;display:flex;align-items:center;gap:var(--sp-4);padding:0 var(--sp-5);
-  border-bottom:1px solid var(--line);background:rgba(251,251,248,.94);backdrop-filter:blur(10px)}
+  border-bottom:1px solid var(--line);background:rgba(251,251,248,.97);backdrop-filter:blur(10px)}
 
 
 .r-title{flex:1;min-width:0;font-size:var(--fs-15);font-weight:600;color:var(--ink);
@@ -293,8 +296,8 @@ footer{padding:var(--sp-8) 0 var(--sp-9)}
 <header class="topbar">
   <div class="wrap">
     <a class="brand" href="#top">
-      <span class="mark">AI</span>
-      <span>Skill 手册<small>Field Manual · 39</small></span>
+      <span class="mark">检</span>
+      <span>产品体检手册<small>Product Checkup · 39</small></span>
     </a>
     <nav class="nav">
       <a href="#all-groups">目录</a>
@@ -311,7 +314,7 @@ footer{padding:var(--sp-8) 0 var(--sp-9)}
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <div class="eyebrow"><i></i>AI Skills · Field Manual</div>
+        <div class="eyebrow"><i></i>产品体检 · Field Manual</div>
         <h1>把 AI 产品体检，<br>做成 <em>39 份清单</em></h1>
         <p class="lead">每一份都能直接丢给 Coding Agent 执行：<b>先扫描项目</b>，<b>按清单逐项给证据</b>（文件名 + 行号）。能改的直接改，改完按固定格式报账；判据全是可量化的，所以「感觉更好了」交不了差。</p>
         <div class="hero-cta">
@@ -543,6 +546,7 @@ footer{padding:var(--sp-8) 0 var(--sp-9)}
     }
     cards.forEach(function(c, idx){
       // 按序号轮流落列：横向读仍是 01 02 03 / 04 05 06，纵向各自成瀑布
+      c.style.animationDelay = Math.min(idx * 16, 240) + 'ms';
       boxes[idx % cols].appendChild(c);
     });
   }
@@ -588,6 +592,38 @@ footer{padding:var(--sp-8) 0 var(--sp-9)}
     rz = setTimeout(masonry, 120);
   });
   window.addEventListener('load', function(){ setTimeout(masonry, 60); });
+
+  /* 滚动定位：跳过吸顶的筛选条，别把第一张卡挡住 */
+  function stickyH(){
+    var bar = document.querySelector('.controls');
+    return (bar ? bar.getBoundingClientRect().height : 0) + 72 + 8;
+  }
+  function scrollToGrid(){
+    var g = document.getElementById('all-groups');
+    var y = g.getBoundingClientRect().top + window.scrollY - stickyH();
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+  }
+  [].forEach.call(document.querySelectorAll('a[href="#all-groups"]'), function(a){
+    if(a.hasAttribute('data-filter')) return;
+    a.addEventListener('click', function(e){ e.preventDefault(); scrollToGrid(); });
+  });
+
+  /* 筛选条滚动后浮起一层阴影 */
+  var controls = document.querySelector('.controls');
+  function onBarScroll(){ controls.classList.toggle('scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onBarScroll, { passive: true });
+  onBarScroll();
+
+  /* 键盘：/ 聚焦搜索，Esc 清空 */
+  document.addEventListener('keydown', function(e){
+    var typing = /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
+    if(e.key === '/' && !typing && !reader.classList.contains('on') && !drawer.classList.contains('on')){
+      e.preventDefault(); search.focus();
+    }
+    if(e.key === 'Escape' && document.activeElement === search && search.value){
+      search.value = ''; keyword = ''; apply(); saveFilter();
+    }
+  });
 
   /* 复制 */
   function say(btn, text, ok){
@@ -789,7 +825,7 @@ footer{padding:var(--sp-8) 0 var(--sp-9)}
     if(!f) return;
     e.preventDefault();
     filterBy(f.dataset.filter);
-    document.getElementById('all-groups').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    requestAnimationFrame(scrollToGrid);
   });
 
   /* 回到顶部 */

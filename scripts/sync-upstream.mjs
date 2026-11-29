@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+﻿#!/usr/bin/env node
 // 从 itshen/learn-ai 的 slides/skill-data.js 重新生成 skills/ 与 README 目录表。
 //
 // 用法：
@@ -200,7 +200,7 @@ function buildReadme(catalog) {
   }
 
   const L = [];
-  L.push('# AI Skills 集合');
+  L.push('# 产品体检手册');
   L.push('');
   L.push('给 AI 产品做体检的 ' + catalog.count + ' 份 Skill：站点 SEO/GEO、审美、交互、成本、RAG、Agent 工程、协作规则。');
   L.push('');
