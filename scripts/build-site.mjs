@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+﻿#!/usr/bin/env node
 // 从 skills/*/SKILL.md + catalog.json 生成 docs/index.html（单文件，无构建依赖）
 //
 // 用法：node scripts/build-site.mjs
@@ -65,7 +65,12 @@ const CSS = `
   --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:rgba(26,43,50,.22) transparent}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(26,43,50,.16);border-radius:99px;border:3px solid var(--paper);background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(26,43,50,.3);background-clip:padding-box}
+::-webkit-scrollbar-corner{background:transparent}
 body{
   margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
   -webkit-font-smoothing:antialiased;line-height:1.6;
@@ -90,7 +95,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nav a:hover{color:var(--ink)}
 .nav a.on{color:var(--ink)}
 .nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--signal)}
-.gh{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-strong);border-radius:999px;
+.gh{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-strong);border-radius:var(--r-pill);
   padding:8px 14px;font-size:13px;font-weight:600;background:var(--card);transition:.18s}
 .gh:hover{border-color:var(--ink);transform:translateY(-1px)}
 
@@ -131,7 +136,7 @@ h1 em{font-style:normal;background:linear-gradient(transparent 64%,var(--signal)
 .stat b{display:block;font:600 30px/1.1 var(--serif)}
 .stat span{display:block;margin-top:6px;font:500 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;padding:26px 0 48px}
-.btn{display:inline-flex;align-items:center;gap:9px;border-radius:10px;padding:12px 20px;font-size:14px;font-weight:600;
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:var(--r-sm);padding:12px 20px;font-size:14px;font-weight:600;
   border:1px solid var(--ink);background:var(--ink);color:#fff;transition:.18s}
 .btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px -10px rgba(17,26,32,.6)}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
@@ -142,32 +147,24 @@ h1 em{font-style:normal;background:linear-gradient(transparent 64%,var(--signal)
   backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .controls .wrap{display:flex;align-items:center;gap:18px;padding:14px 0;flex-wrap:wrap}
 .search{position:relative;flex:1 1 280px;max-width:420px}
-.search input{width:100%;padding:11px 14px 11px 38px;border:1px solid var(--line-strong);border-radius:9px;
+.search input{width:100%;padding:11px 14px 11px 38px;border:1px solid var(--line-strong);border-radius:var(--r-sm);
   background:var(--card);font-size:13.5px;outline:none;transition:.18s}
 .search input:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
 .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--muted)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 13px;font-size:12.5px;color:var(--muted);transition:.16s}
+.chip{border:1px solid var(--line);background:transparent;border-radius:var(--r-pill);padding:7px 13px;font-size:12.5px;color:var(--muted);transition:.16s}
 .chip:hover{border-color:var(--line-strong);color:var(--ink)}
 .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .count{margin-left:auto;font:500 11px/1 var(--mono);letter-spacing:.12em;color:var(--muted)}
 
-/* sections */
-main{padding-bottom:40px}
-.grp{padding:54px 0 8px;border-bottom:1px solid var(--line)}
-.grp:last-of-type{border-bottom:0}
-.grp-head{display:flex;align-items:baseline;gap:16px;margin-bottom:26px}
-.grp-no{font:600 12px/1 var(--mono);letter-spacing:.16em;color:var(--blue)}
-.grp-head h2{font-family:var(--serif);font-size:24px;font-weight:600;margin:0;letter-spacing:.01em}
-.grp-head .en{font:500 10.5px/1 var(--mono);letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
-.grp-head .n{margin-left:auto;font:500 11px/1 var(--mono);color:var(--muted);letter-spacing:.1em}
-
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-@media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:640px){.grid{grid-template-columns:1fr}}
+/* masonry list */
+main{padding:40px 0 56px}
+.masonry{display:flex;gap:18px;align-items:flex-start}
+.mcol{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:18px}
+@media(max-width:640px){.masonry{display:block}}
 
 .card{position:relative;display:flex;flex-direction:column;gap:12px;padding:20px 20px 16px;
-  background:var(--card);border:1px solid var(--line);border-radius:14px;transition:.2s;cursor:pointer}
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);transition:.2s;cursor:pointer}
 .card:hover{transform:translateY(-2px);border-color:rgba(40,108,187,.5);box-shadow:0 16px 34px -24px rgba(17,26,32,.55)}
 .card:hover .card-no{color:var(--blue)}
 .card-top{display:flex;align-items:center;gap:10px}
@@ -176,12 +173,13 @@ main{padding-bottom:40px}
 .card h3{margin:0;font-size:17px;line-height:1.45;font-weight:700;letter-spacing:.01em}
 .card p{margin:0;font-size:13px;line-height:1.7;color:var(--muted);
   display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.grp[data-n="1"] .card{grid-column:span 2}
-@media(max-width:640px){.grp[data-n="1"] .card{grid-column:auto}}
-.card-foot{margin-top:auto;display:flex;align-items:center;gap:10px;padding-top:12px;border-top:1px dashed var(--line)}
+.card-foot{margin-top:auto;display:flex;align-items:center;gap:8px;padding-top:12px;border-top:1px dashed var(--line)}
 .meta{font:500 11px/1 var(--mono);color:var(--muted);letter-spacing:.06em}
-.act{margin-left:auto;display:flex;gap:8px}
-.mini{border:1px solid var(--line);background:transparent;border-radius:7px;padding:6px 10px;font-size:12px;color:var(--ink);transition:.16s}
+.meta.tag{display:inline-flex;align-items:center;gap:7px;min-width:0;max-width:56%;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta.tag .dot{width:6px;height:6px}
+.act{margin-left:auto;display:flex;gap:8px;flex:none}
+.mini{border:1px solid var(--line);background:transparent;border-radius:var(--r-sm);padding:6px 10px;font-size:12px;color:var(--ink);transition:.16s}
 .mini:hover{background:var(--wash);border-color:var(--line-strong)}
 .mini.done{background:var(--green);border-color:var(--green);color:#fff}
 
@@ -195,7 +193,7 @@ main{padding-bottom:40px}
 .band p.sub{margin:0 0 30px;color:var(--muted);font-size:14px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 @media(max-width:820px){.steps{grid-template-columns:1fr}}
-.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:20px}
 .step .k{font:600 11px/1 var(--mono);color:var(--blue);letter-spacing:.14em}
 .step h3{margin:10px 0 6px;font-size:15px}
 .step p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.7}
@@ -203,50 +201,125 @@ main{padding-bottom:40px}
   border:1px solid var(--line);border-radius:6px;padding:4px 8px;word-break:break-all}
 
 /* footer */
-footer{padding:52px 0 64px}
+footer{padding:48px 0 56px}
 .foot{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between}
-.foot .left{max-width:44em}
+.foot .left{max-width:40em}
 .foot b{font-weight:700}
 .foot p{margin:8px 0 0;font-size:13px;color:var(--muted)}
 .tiny{font:500 11px/1.7 var(--mono);letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
-.rule{height:1px;background:var(--line);margin:34px 0 22px}
+.rule{height:1px;background:var(--line);margin:30px 0 18px}
+.credit{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;align-items:baseline;
+  font:500 10.5px/1.8 var(--mono);letter-spacing:.06em;color:var(--muted)}
+.credit a{border-bottom:1px solid var(--line)}
+.credit a:hover{color:var(--ink)}
 
-/* drawer */
+/* toast + focus */
+.toast{position:fixed;left:50%;bottom:32px;z-index:120;transform:translate(-50%,12px);
+  background:var(--ink);color:#fff;font-size:13px;line-height:1.4;padding:11px 18px;border-radius:var(--r-sm);
+  opacity:0;pointer-events:none;transition:.2s ease;box-shadow:0 14px 34px -16px rgba(17,26,32,.65)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* back to top */
+.to-top{position:fixed;right:26px;bottom:26px;z-index:50;width:40px;height:40px;border-radius:var(--r-pill);
+  border:1px solid var(--line-strong);background:rgba(251,251,248,.94);backdrop-filter:blur(8px);
+  display:grid;place-items:center;opacity:0;pointer-events:none;transform:translateY(8px);transition:.2s}
+.to-top.on{opacity:1;pointer-events:auto;transform:none}
+.to-top:hover{border-color:var(--ink)}
+
+/* drawer：卡片点开的简介面板 */
 .veil{position:fixed;inset:0;background:rgba(17,26,32,.42);opacity:0;pointer-events:none;transition:.22s;z-index:60}
 .veil.on{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(720px,100%);background:var(--paper);z-index:70;
-  transform:translateX(102%);transition:transform .26s cubic-bezier(.32,.72,0,1);display:flex;flex-direction:column;
-  border-left:1px solid var(--line)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--card);z-index:70;
+  transform:translateX(102%);transition:transform .28s cubic-bezier(.32,.72,0,1);display:flex;flex-direction:column;
+  border-left:1px solid var(--line);box-shadow:-30px 0 70px -50px rgba(17,26,32,.55)}
 .drawer.on{transform:none}
-.d-head{padding:26px 30px 18px;border-bottom:1px solid var(--line);background:var(--card)}
-.d-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.d-close{margin-left:auto;width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:transparent;
-  display:grid;place-items:center;font-size:16px;line-height:1}
-.d-close:hover{background:var(--wash)}
-.d-head h2{margin:0 0 8px;font-size:22px;line-height:1.4;font-family:var(--serif);font-weight:600}
-.d-head p{margin:0;font-size:13px;color:var(--muted)}
-.d-actions{display:flex;gap:10px;margin-top:18px}
-.d-body{overflow:auto;padding:26px 30px 60px;font-size:13.5px;line-height:1.8}
-.d-body h1,.d-body h2,.d-body h3{font-family:var(--serif);font-weight:600;line-height:1.45;margin:26px 0 10px}
-.d-body h1{font-size:20px;margin-top:0}
-.d-body h2{font-size:16px;padding-top:14px;border-top:1px solid var(--line)}
-.d-body p{margin:10px 0}
-.d-body ul,.d-body ol{margin:10px 0;padding-left:1.35em}
-.d-body li{margin:6px 0}
-.d-body strong{font-weight:700}
-.d-body code{font-family:var(--mono);font-size:12px;background:var(--wash);padding:1px 5px;border-radius:4px}
+.drawer:focus{outline:none}
+.d-head{position:relative;padding:24px 24px 22px;border-bottom:1px solid var(--line)}
+.d-kicker{display:flex;align-items:center;gap:8px;padding-right:44px;
+  font:500 11px/1.4 var(--mono);letter-spacing:.06em;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d-close{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:var(--r-sm);
+  border:1px solid var(--line);background:transparent;display:grid;place-items:center;
+  font-size:15px;line-height:1;color:var(--muted);transition:.16s}
+.d-close:hover,.d-close:focus-visible{background:var(--wash);color:var(--ink);border-color:var(--line-strong)}
+.d-head h2{margin:14px 44px 8px 0;font-size:23px;line-height:1.4;font-family:var(--serif);font-weight:600}
+.d-head p{margin:0;font-size:13px;color:var(--muted);line-height:1.75}
+.d-actions{display:flex;flex-direction:column;gap:8px;margin-top:24px}
+.d-actions .btn{width:100%;justify-content:center}
+.d-actions .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.d-actions .btn.ghost:hover{border-color:var(--ink);background:var(--wash)}
+.d-foot{margin-top:auto;padding:18px 24px 22px;border-top:1px dashed var(--line);
+  font-size:12.5px;color:var(--muted);line-height:1.8}
+.d-foot code{font-family:var(--mono);font-size:11.5px;background:var(--wash);padding:1px 5px;border-radius:4px}
+.d-toc{margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.d-toc .t{font:500 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.d-toc a{display:flex;align-items:baseline;gap:10px;padding:7px 0;font-size:13px;color:var(--ink);border-bottom:1px dashed transparent}
+.d-toc a:hover{color:var(--blue)}
+.d-toc a i{font:500 10.5px/1 var(--mono);color:var(--muted);font-style:normal}
+
+/* reader：全屏阅读 */
+.reader{position:fixed;inset:0;z-index:80;background:var(--paper);display:flex;flex-direction:column;
+  opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s ease,transform .2s ease}
+.reader.on{opacity:1;pointer-events:auto;transform:none}
+.reader:focus{outline:none}
+.r-bar{flex:none;height:64px;display:flex;align-items:center;gap:16px;padding:0 20px;
+  border-bottom:1px solid var(--line);background:rgba(251,251,248,.94);backdrop-filter:blur(10px)}
+.r-back{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:transparent;
+  border-radius:8px;padding:8px 12px;font-size:13px;color:var(--ink);white-space:nowrap;transition:.16s}
+.r-back:hover{border-color:var(--ink);background:var(--wash)}
+.r-title{flex:1;min-width:0;font-size:14px;font-weight:600;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r-right{flex:none;display:flex;align-items:center;gap:8px}
+.r-right .btn{padding:9px 16px;font-size:13px;white-space:nowrap}
+.r-close{width:34px;height:34px;border-radius:var(--r-sm);border:1px solid var(--line);background:transparent;
+  display:grid;place-items:center;color:var(--muted);font-size:15px;line-height:1;transition:.16s}
+.r-close:hover{border-color:var(--line-strong);background:var(--wash);color:var(--ink)}
+.r-prog{flex:none;height:2px;background:var(--line)}
+.r-prog i{display:block;height:100%;width:0;background:var(--blue)}
+.r-scroll{flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
+  scrollbar-color:rgba(26,43,50,.22) transparent}
+.r-grid{width:min(1000px,calc(100% - 48px));margin:0 auto;padding:56px 0 120px;
+  display:grid;grid-template-columns:minmax(0,660px) 220px;gap:80px;justify-content:center;align-items:start}
+@media(max-width:1080px){.r-grid{grid-template-columns:1fr;max-width:720px;gap:0}}
+.r-doc{min-width:0}
+.r-kicker{font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.r-h1{font-family:var(--serif);font-size:clamp(27px,3.4vw,36px);line-height:1.32;margin:14px 0 12px;font-weight:600}
+.r-desc{margin:0;font-size:15px;line-height:1.8;color:var(--muted)}
+.r-meta{display:flex;gap:18px;flex-wrap:wrap;margin:24px 0 6px;padding:12px 0;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  font:500 11px/1.6 var(--mono);color:var(--muted);letter-spacing:.05em}
+.r-body{font-size:15px;line-height:1.9;color:var(--ink)}
+.r-body h2{font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.5;
+  margin:34px 0 10px;padding-top:20px;border-top:1px solid var(--line);scroll-margin-top:84px}
+.r-body h3{font-size:15.5px;font-weight:700;margin:22px 0 6px}
+.r-body p{margin:9px 0}
+.r-body ul,.r-body ol{margin:9px 0;padding-left:1.4em}
+.r-body li{margin:7px 0}
+.r-body strong{font-weight:700}
+.r-body code{font-family:var(--mono);font-size:12.5px;background:var(--wash);padding:1px 5px;border-radius:4px}
+.toc{position:sticky;top:8px;font-size:12.5px;line-height:1.5}
+.toc .t{font:500 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.toc a{display:block;padding:6px 0 6px 11px;color:var(--muted);border-left:2px solid var(--line);transition:.16s}
+.toc a:hover{color:var(--ink);border-left-color:var(--line-strong)}
+.toc a.on{color:var(--ink);border-left-color:var(--blue)}
+@media(max-width:1080px){.toc{display:none}}
 .copy-big{background:var(--green);border-color:var(--green);color:#fff}
 .copy-big.done{background:var(--ink);border-color:var(--ink)}
 
 @media(max-width:720px){
   .nav{display:none}
   .hero .wrap{padding-top:52px}
+  .index{display:none}
   .stat{flex-basis:50%}
-  .d-head,.d-body{padding-left:20px;padding-right:20px}
-  .grp-head{flex-wrap:wrap;gap:8px 12px}
-  .grp-head .en{display:none}
-  .grp-head h2{font-size:20px}
-  .grp-head .n{flex-basis:100%;margin-left:0}
+  .d-head{padding-left:20px;padding-right:20px}
+  .r-bar{height:56px;padding:0 14px;gap:10px}
+  .rb-label{display:none}
+  .r-back{padding:8px 10px}
+  .r-title{font-size:13.5px}
+  .r-right .btn{padding:8px 12px;font-size:12.5px}
+  .r-grid{width:calc(100% - 36px);padding:32px 0 90px}
+  .r-h1{font-size:26px}
 }
 `;
 
@@ -303,70 +376,111 @@ const JS = `
   var countEl = document.getElementById('count');
   var emptyEl = document.getElementById('empty');
   var groupNames = DATA.groups.map(function(g){ return g.name; });
+  var groupIndex = {};
+  DATA.groups.forEach(function(g){ groupIndex[g.name] = g; });
 
   function card(s){
     var c = el('article','card');
+    var g = groupIndex[s.group] || { i: 1 };
     c.dataset.group = s.group;
     c.dataset.search = (s.title + ' ' + s.name + ' ' + s.desc + ' ' + s.body).toLowerCase();
     c.innerHTML =
       '<div class="card-top"><span class="card-no">' + s.no + '</span><span class="card-slug">' + esc(s.name) + '</span></div>' +
       '<h3>' + esc(s.title) + '</h3>' +
       '<p>' + esc(s.desc) + '</p>' +
-      '<div class="card-foot"><span class="meta">' + s.chars + ' 字 · ' + s.pages + ' 页</span>' +
+      '<div class="card-foot"><span class="meta tag"><i class="dot g' + g.i + '"></i>' +
+        esc(s.group.replace('（写进 AGENTS.md）', '')) + '</span>' +
       '<span class="act"><button class="mini" data-copy="' + s.name + '" type="button">复制</button>' +
       '<button class="mini" data-open="' + s.name + '" type="button">全文</button></span></div>';
     return c;
   }
 
   var byName = {};
+  var allCards = [];
   DATA.groups.forEach(function(g){
-    var sec = el('section','grp');
-    sec.dataset.group = g.name;
-    sec.dataset.n = g.items.length;
-    sec.id = 'g-' + g.i;
-    var h = el('div','grp-head',
-      '<span class="grp-no">' + String(g.i).padStart(2,'0') + '</span>' +
-      '<h2>' + esc(g.name) + '</h2><span class="en">' + esc(g.en) + '</span>' +
-      '<span class="n">' + g.items.length + ' SKILLS</span>');
-    var box = el('div','grid');
-    g.items.forEach(function(s){ byName[s.name] = s; box.appendChild(card(s)); });
-    sec.appendChild(h); sec.appendChild(box);
-    grid.appendChild(sec);
+    g.items.forEach(function(s){
+      byName[s.name] = s;
+      var c = card(s);
+      allCards.push(c);
+      grid.appendChild(c);
+    });
   });
 
-  /* 筛选 */
+  /* 瀑布流：按 01→39 的顺序，每张放进当前最短的那一列 */
+  function masonry(){
+    var cards = allCards.filter(function(c){ return c.style.display !== 'none'; });
+    var w = grid.clientWidth;
+    var cols = w >= 980 ? 3 : (w >= 640 ? 2 : 1);
+    grid.innerHTML = '';
+    var boxes = [];
+    for(var i = 0; i < cols; i++){
+      var col = el('div','mcol');
+      grid.appendChild(col);
+      boxes.push(col);
+    }
+    cards.forEach(function(c, idx){
+      // 按序号轮流落列：横向读仍是 01 02 03 / 04 05 06，纵向各自成瀑布
+      boxes[idx % cols].appendChild(c);
+    });
+  }
+
+  /* 一套筛选状态：chips、hero 目录、空状态都走这里 */
   var activeGroup = 'all', keyword = '';
   function apply(){
     var shown = 0;
-    document.querySelectorAll('.card').forEach(function(c){
+    allCards.forEach(function(c){
       var okG = activeGroup === 'all' || c.dataset.group === activeGroup;
       var okK = !keyword || c.dataset.search.indexOf(keyword) >= 0;
       var ok = okG && okK;
       c.style.display = ok ? '' : 'none';
       if(ok) shown++;
     });
-    document.querySelectorAll('.grp').forEach(function(sec){
-      var any = [].some.call(sec.querySelectorAll('.card'), function(c){ return c.style.display !== 'none'; });
-      sec.style.display = any ? '' : 'none';
-    });
+    [].forEach.call(chipBar.children, function(x){ x.classList.toggle('on', x.dataset.group === activeGroup); });
     countEl.textContent = shown === DATA.total ? (DATA.total + ' SKILLS') : (shown + ' / ' + DATA.total + ' SKILLS');
     emptyEl.classList.toggle('on', shown === 0);
+    masonry();
   }
-  search.addEventListener('input', function(){ keyword = this.value.trim().toLowerCase(); apply(); });
+  function filterBy(g){ activeGroup = g; apply(); saveFilter(); }
+
+  search.addEventListener('input', function(){ keyword = this.value.trim().toLowerCase(); apply(); saveFilter(); });
   chipBar.addEventListener('click', function(e){
     var b = e.target.closest('.chip'); if(!b) return;
-    [].forEach.call(chipBar.children, function(x){ x.classList.toggle('on', x === b); });
-    activeGroup = b.dataset.group;
-    apply();
+    filterBy(b.dataset.group);
   });
+
+  function saveFilter(){
+    try { localStorage.setItem('aiSkillsFilter', JSON.stringify({ group: activeGroup, q: search.value })); } catch(e){}
+  }
+  (function restoreFilter(){
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem('aiSkillsFilter') || 'null'); } catch(e){}
+    if(!saved) return;
+    if(saved.group && (saved.group === 'all' || groupNames.indexOf(saved.group) >= 0)) activeGroup = saved.group;
+    if(saved.q){ search.value = saved.q; keyword = String(saved.q).trim().toLowerCase(); }
+  })();
+
+  var rz;
+  window.addEventListener('resize', function(){
+    clearTimeout(rz);
+    rz = setTimeout(masonry, 120);
+  });
+  window.addEventListener('load', function(){ setTimeout(masonry, 60); });
 
   /* 复制 */
   function say(btn, text, ok){
-    if(!ok){ window.prompt('自动复制失败，手动全选复制：', text); return; }
+    if(!ok){ toast('自动复制失败：请手动选中正文复制'); return; }
     var old = btn.textContent;
     btn.textContent = '已复制';
     btn.classList.add('done');
     setTimeout(function(){ btn.textContent = old; btn.classList.remove('done'); }, 1600);
+  }
+  function toast(msg){
+    var t = document.getElementById('toast');
+    if(!t) return;
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ t.classList.remove('on'); }, 2600);
   }
   function copy(text, btn){
     if(navigator.clipboard && navigator.clipboard.writeText){
@@ -383,57 +497,184 @@ const JS = `
     say(btn, text, ok);
   }
 
-  /* 抽屉 */
+  /* ── 抽屉：卡片点开看简介 ── */
   var veil = document.getElementById('veil'), drawer = document.getElementById('drawer');
   var dTitle = document.getElementById('d-title'), dDesc = document.getElementById('d-desc');
-  var dBody = document.getElementById('d-body'), dCopy = document.getElementById('d-copy');
-  var dMeta = document.getElementById('d-meta');
-  var current = null;
+  var dMeta = document.getElementById('d-meta'), dNo = document.getElementById('d-no');
+  var dCopy = document.getElementById('d-copy'), dOpen = document.getElementById('d-open');
+  var dToc = document.getElementById('d-toc');
+  var current = null, lastFocus = null;
 
-  function open(name){
+  function openDrawer(name, trigger){
     var s = byName[name]; if(!s) return;
     current = s;
+    lastFocus = trigger || document.activeElement;
+    dNo.textContent = s.no;
+    dMeta.textContent = s.name + ' · ' + s.group;
     dTitle.textContent = s.title;
     dDesc.textContent = s.desc;
-    dMeta.textContent = s.no + ' · ' + s.name + ' · ' + s.group + ' · ' + s.chars + ' 字';
-    dBody.innerHTML = md(s.body.replace(/^#\\s+.*\\n+/, ''));
-    dBody.scrollTop = 0;
-    dCopy.textContent = '复制这个 Skill';
+    dCopy.textContent = '复制 Skill';
     dCopy.classList.remove('done');
+    var heads = (s.body.match(/^##\\s+(.+)$/gm) || []).map(function(x){ return x.replace(/^##\\s+/, ''); });
+    dToc.innerHTML = heads.length
+      ? '<div class="t">本文包含</div>' + heads.map(function(h, i){
+          return '<a href="#" data-sec="' + i + '"><i>' + String(i + 1).padStart(2, '0') + '</i><span>' + esc(h) + '</span></a>';
+        }).join('')
+      : '';
     veil.classList.add('on'); drawer.classList.add('on');
     document.body.style.overflow = 'hidden';
     drawer.focus();
   }
-  function close(){
+  function closeDrawer(){
     veil.classList.remove('on'); drawer.classList.remove('on');
-    document.body.style.overflow = '';
+    if(!reader.classList.contains('on')) document.body.style.overflow = '';
     current = null;
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+    lastFocus = null;
   }
-  veil.addEventListener('click', close);
-  document.getElementById('d-close').addEventListener('click', close);
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
+  veil.addEventListener('click', closeDrawer);
+  document.getElementById('d-close').addEventListener('click', closeDrawer);
+  dOpen.addEventListener('click', function(){ if(current) openReader(current.name, 'drawer'); });
+  dCopy.addEventListener('click', function(){ if(current) copy(current.body, this); });
+  dToc.addEventListener('click', function(e){
+    var a = e.target.closest('a[data-sec]');
+    if(!a || !current) return;
+    e.preventDefault();
+    var name = current.name, idx = +a.dataset.sec;
+    openReader(name, 'drawer');
+    var heads = rBody.querySelectorAll('h2');
+    if(heads[idx]) heads[idx].scrollIntoView({ block: 'start' });
+  });
 
+  /* ── 全屏阅读 ── */
+  var reader = document.getElementById('reader');
+  var rScroll = document.getElementById('r-scroll'), rBody = document.getElementById('r-body');
+  var rH1 = document.getElementById('r-h1'), rDesc = document.getElementById('r-desc');
+  var rMeta = document.getElementById('r-meta'), rKicker = document.getElementById('r-kicker');
+  var rCopy = document.getElementById('r-copy');
+  var rTitle = document.getElementById('r-title');
+  var rToc = document.getElementById('r-toc'), rProgress = document.getElementById('r-progress');
+  var reading = null, fromDrawer = false, pushed = false;
+
+  function buildToc(){
+    [].forEach.call(rBody.querySelectorAll('h2'), function(h, i){
+      h.id = 'sec-' + (i + 1);
+      var a = document.createElement('a');
+      a.href = '#' + h.id;
+      a.textContent = h.textContent;
+      a.addEventListener('click', function(ev){
+        ev.preventDefault();
+        h.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      rToc.appendChild(a);
+    });
+  }
+  function trackToc(){
+    var links = [].slice.call(rToc.querySelectorAll('a'));
+    if(!links.length) return;
+    var heads = [].slice.call(rBody.querySelectorAll('h2'));
+    var y = rScroll.scrollTop + 110;
+    var idx = 0;
+    heads.forEach(function(h, i){ if(h.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('on', i === idx); });
+    var max = rScroll.scrollHeight - rScroll.clientHeight;
+    rProgress.style.width = (max > 0 ? Math.min(100, (rScroll.scrollTop / max) * 100) : 0) + '%';
+  }
+
+  function openReader(name, from){
+    var s = byName[name]; if(!s) return;
+    reading = s;
+    fromDrawer = from === 'drawer';
+    reader.classList.add('on');
+    reader.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    rKicker.textContent = s.group;
+    rH1.textContent = s.title;
+    rDesc.textContent = s.desc;
+    rMeta.innerHTML = '<span>' + s.no + '</span><span>' + esc(s.name) + '</span><span>' + s.chars + ' 字</span><span>' +
+      s.pages + ' 个课件页</span>';
+    rTitle.textContent = s.title;
+    rCopy.textContent = '复制 Skill';
+    rCopy.classList.remove('done');
+    rBody.innerHTML = md(s.body.replace(/^#\\s+.*\\n+/, ''));
+    rToc.innerHTML = '<div class="t">On this page</div>';
+    buildToc();
+    rScroll.scrollTop = 0;
+    trackToc();
+    if(!pushed){ history.pushState({ skill: name }, '', '#skill/' + name); pushed = true; }
+    reader.focus();
+  }
+  function closeReader(back){
+    reader.classList.remove('on');
+    reader.setAttribute('aria-hidden', 'true');
+    reading = null;
+    if(!drawer.classList.contains('on')) document.body.style.overflow = '';
+    if(back !== false && pushed){ pushed = false; history.back(); }
+    if(!fromDrawer){
+      if(lastFocus && lastFocus.focus) lastFocus.focus();
+    } else { drawer.focus(); }
+    fromDrawer = false;
+  }
+  document.getElementById('r-back').addEventListener('click', function(){ closeReader(); });
+  document.getElementById('r-close').addEventListener('click', function(){ closeReader(); });
+  rCopy.addEventListener('click', function(){ if(reading) copy(reading.body, this); });
+  rScroll.addEventListener('scroll', trackToc, { passive: true });
+  window.addEventListener('popstate', function(){
+    var m = location.hash.match(/^#skill\\/(.+)$/);
+    if(m){ pushed = true; openReader(decodeURIComponent(m[1]), 'url'); }
+    else if(reader.classList.contains('on')){ closeReader(false); pushed = false; }
+  });
+
+  /* 卡片点开抽屉；「全文」直接进阅读页 */
   document.addEventListener('click', function(e){
     var c = e.target.closest('[data-copy]');
-    if(c){ e.stopPropagation(); c.dataset.example; copy(byName[c.dataset.copy].body, c); return; }
+    if(c){ e.stopPropagation(); copy(byName[c.dataset.copy].body, c); return; }
     var o = e.target.closest('[data-open]');
-    if(o){ e.stopPropagation(); open(o.dataset.open); return; }
+    if(o){ e.stopPropagation(); openReader(o.dataset.open, 'card'); return; }
     var cardEl = e.target.closest('.card');
-    if(cardEl){ open(cardEl.querySelector('[data-open]').dataset.open); }
+    if(cardEl){ openDrawer(cardEl.querySelector('[data-open]').dataset.open, cardEl); }
   });
-  dCopy.addEventListener('click', function(){
-    if(!current) return;
-    var btn = this;
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(current.body).then(function(){
-        btn.textContent = '已复制，去贴给你的 Agent'; btn.classList.add('done');
-        setTimeout(function(){ btn.textContent = '复制这个 Skill'; btn.classList.remove('done'); }, 2200);
-      }, function(){ fallback(current.body, btn); });
-    } else { fallback(current.body, btn); }
+
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 'Escape') return;
+    if(reader.classList.contains('on')) closeReader();
+    else if(drawer.classList.contains('on')) closeDrawer();
   });
+
+  /* 焦点锁在弹层内 */
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 'Tab') return;
+    var scope = reader.classList.contains('on') ? reader : (drawer.classList.contains('on') ? drawer : null);
+    if(!scope) return;
+    var items = [].slice.call(scope.querySelectorAll('button, [href], input, [tabindex]:not([tabindex="-1"])'))
+      .filter(function(n){ return n.offsetParent !== null; });
+    if(!items.length) return;
+    var first = items[0], last = items[items.length - 1];
+    if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  });
+
+  /* 带 #skill/xxx 进来直接打开 */
+  if(/^#skill\\//.test(location.hash)){ pushed = true; openReader(decodeURIComponent(location.hash.slice(7)), 'url'); }
 
   apply();
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* 顶栏 / hero 目录：和 chips 共用同一套筛选状态 */
+  document.addEventListener('click', function(e){
+    var f = e.target.closest('[data-filter]');
+    if(!f) return;
+    e.preventDefault();
+    filterBy(f.dataset.filter);
+    document.getElementById('all-groups').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  /* 回到顶部 */
+  var top = document.getElementById('to-top');
+  function onScroll(){ top.classList.toggle('on', window.scrollY > 700); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  top.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  onScroll();
 })();
 `;
 
@@ -464,7 +705,8 @@ const html = `<!doctype html>
       <span>Skill 手册<small>Field Manual · ${skills.length}</small></span>
     </a>
     <nav class="nav">
-      ${groups.map((g) => `<a href="#g-${g.i}">${g.name.replace('（写进 AGENTS.md）', '')}</a>`).join('')}
+      <a href="#all-groups">目录</a>
+      <a href="#how">怎么用</a>
     </nav>
     <a class="gh" href="https://github.com/Qiang-Maker/ai-skills" target="_blank" rel="noopener">
       <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
@@ -481,13 +723,13 @@ const html = `<!doctype html>
         <h1>把 AI 产品体检，<br>做成 <em>${skills.length} 份清单</em></h1>
         <p class="lead">每一份都能直接丢给 Coding Agent 执行：<b>先扫描项目</b>，<b>按清单逐项给证据</b>（文件名 + 行号）。能改的直接改，改完按固定格式报账；判据全是可量化的，所以「感觉更好了」交不了差。</p>
         <div class="hero-cta">
-          <a class="btn" href="#all-groups">浏览全部 ${skills.length} 份</a>
+          <a class="btn" href="#all-groups" data-filter="all">浏览全部 ${skills.length} 份</a>
           <a class="btn ghost" href="https://github.com/Qiang-Maker/ai-skills" target="_blank" rel="noopener">看仓库 →</a>
         </div>
       </div>
       <aside class="index">
         <div class="hd"><span>Index</span><span>${groups.length} groups</span></div>
-        ${groups.map((g) => `<a href="#g-${g.i}"><span class="dot g${g.i}"></span>${g.name.replace('（写进 AGENTS.md）', '')}<b>${g.items.length}</b></a>`).join('\n        ')}
+        ${groups.map((g) => `<a href="#all-groups" data-filter="${g.name}"><span class="dot g${g.i}"></span>${g.name.replace('（写进 AGENTS.md）', '')}<b>${g.items.length}</b></a>`).join('\n        ')}
       </aside>
     </div>
     <div class="stats">
@@ -510,10 +752,10 @@ const html = `<!doctype html>
   </div>
 </div>
 
-<main class="wrap" id="all-groups"></main>
+<main class="wrap masonry" id="all-groups"></main>
 <div class="empty" id="empty">没有匹配的 Skill，换个关键词试试。</div>
 
-<section class="band">
+<section class="band" id="how">
   <div class="wrap">
     <h2>怎么用</h2>
     <p class="sub">不用装依赖，三种方式任选。规则型 Skill 会要求 Agent 把规则写进 <code>AGENTS.md</code>，单独跑一次让它落盘即可。</p>
@@ -544,40 +786,66 @@ const html = `<!doctype html>
   <div class="wrap">
     <div class="foot">
       <div class="left">
-        <div class="tiny">Source &amp; License</div>
-        <p style="font-size:14px;color:var(--ink);margin-top:10px">
-          <b>内容来源</b>：<a href="https://github.com/itshen/learn-ai" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line-strong)">itshen/learn-ai</a>
-          课程各章的「复制 Skill」按钮 · AGPL-3.0。本仓库只做提取、补 frontmatter 与分组，正文保持原样。
+        <div class="tiny">Repository</div>
+        <p style="font-size:15px;color:var(--ink);margin-top:10px">
+          <a href="https://github.com/Qiang-Maker/ai-skills" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line-strong)"><b>github.com/Qiang-Maker/ai-skills</b></a>
         </p>
-        <p>同步于 ${catalog.syncedAt} · 由 <code style="font-family:var(--mono);font-size:12px">scripts/build-site.mjs</code> 生成，别手改这个页面。</p>
+        <p>39 份给 AI 产品做体检的 Skill · 拷目录即用，不装依赖</p>
       </div>
       <div style="text-align:right">
-        <div class="tiny">Repo</div>
-        <p><a href="https://github.com/Qiang-Maker/ai-skills" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line-strong)">github.com/Qiang-Maker/ai-skills</a></p>
-        <p class="tiny" style="margin-top:18px">© <span id="year"></span> AI Skills Manual</p>
+        <div class="tiny">Manual</div>
+        <p class="tiny" style="margin-top:10px;letter-spacing:.1em">© <span id="year"></span> · AGPL-3.0</p>
       </div>
     </div>
     <div class="rule"></div>
-    <div class="tiny">Built as a field manual — scan, audit, fix, report.</div>
+    <div class="credit">
+      <span>Built as a field manual — scan, audit, fix, report.</span>
+      <span>内容整理自 <a href="https://github.com/itshen/learn-ai" target="_blank" rel="noopener">itshen/learn-ai</a> · AGPL-3.0</span>
+    </div>
   </div>
 </footer>
+<button class="to-top" id="to-top" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="veil" id="veil"></div>
-<aside class="drawer" id="drawer" tabindex="-1" aria-label="Skill 详情">
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" tabindex="-1">
   <div class="d-head">
-    <div class="d-top">
-      <span class="card-no" id="d-no"></span>
-      <span class="card-slug" id="d-meta"></span>
-      <button class="d-close" id="d-close" type="button" aria-label="关闭">✕</button>
-    </div>
+    <div class="d-kicker"><span id="d-no"></span><span id="d-meta"></span></div>
+    <button class="d-close" id="d-close" type="button" aria-label="关闭">✕</button>
     <h2 id="d-title"></h2>
     <p id="d-desc"></p>
     <div class="d-actions">
-      <button class="btn copy-big" id="d-copy" type="button">复制这个 Skill</button>
+      <button class="btn" id="d-open" type="button">读全文 →</button>
+      <button class="btn ghost" id="d-copy" type="button">复制 Skill</button>
+    </div>
+    <div class="d-toc" id="d-toc"></div>
+  </div>
+  <div class="d-foot">全文页支持目录跳转和阅读进度；列表卡片上的「全文」也能直接进。</div>
+</aside>
+
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="r-h1" aria-hidden="true" tabindex="-1">
+  <div class="r-bar">
+    <button class="r-back" id="r-back" type="button"><span aria-hidden="true">←</span><span class="rb-label">返回手册</span></button>
+    <span class="r-title" id="r-title"></span>
+    <div class="r-right">
+      <button class="btn copy-big" id="r-copy" type="button">复制 Skill</button>
+      <button class="r-close" id="r-close" type="button" aria-label="关闭全文">✕</button>
     </div>
   </div>
-  <div class="d-body" id="d-body"></div>
-</aside>
+  <div class="r-prog"><i id="r-progress"></i></div>
+  <div class="r-scroll" id="r-scroll">
+    <div class="r-grid">
+      <article class="r-doc">
+        <div class="r-kicker" id="r-kicker"></div>
+        <h1 class="r-h1" id="r-h1"></h1>
+        <p class="r-desc" id="r-desc"></p>
+        <div class="r-meta" id="r-meta"></div>
+        <div class="r-body" id="r-body"></div>
+      </article>
+      <aside class="toc" id="r-toc"><div class="t">On this page</div></aside>
+    </div>
+  </div>
+</div>
 
 <script>window.__SKILLS__ = ${DATA};</script>
 <script>${JS}</script>
@@ -590,7 +858,8 @@ fs.mkdirSync(path.dirname(OUT), { recursive: true });
 try {
   new vm.Script(JS, { filename: 'index.inline.js' });
 } catch (e) {
-  console.error('内联脚本语法错误，页面会白屏：' + e.message);
+  fs.writeFileSync(path.join(OUT, '..', '.inline-debug.js'), JS, 'utf8');
+  console.error('内联脚本语法错误，页面会白屏：' + e.message + '（脚本已存到 docs/.inline-debug.js 便于定位）');
   process.exit(1);
 }
 fs.writeFileSync(OUT, html, 'utf8');

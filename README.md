@@ -126,14 +126,17 @@ DSH 的 skill 同样是「一个目录 + SKILL.md（YAML frontmatter：name / de
 
 ## 维护
 
-上游改了内容，重新生成即可（正文、目录、catalog 一起更新）：
+本仓库的 `skills/` 就是数据源，改正文直接编辑对应 `SKILL.md` 即可——上游 `skill-data.js` 自 2026-08 起没再更新，不需要跟着同步。
+
+改完重生成页面（`docs/index.html` 不是手写的）：
 
 ```bash
-node scripts/sync-upstream.mjs            # 从 GitHub 拉最新
-node scripts/sync-upstream.mjs --from x.js  # 用本地文件
+node scripts/build-site.mjs
 ```
 
-名字、分组、描述写在 `scripts/sync-upstream.mjs` 的 `MAP` 里；想加自己的 skill，直接建目录，不用改脚本。
+加自己的 skill：建 `skills/<name>/SKILL.md`（带 `name` / `description` frontmatter），在 `catalog.json` 里补一条（分组、标题、简介），再跑一次 `build-site.mjs`。
+
+想再从上游拉一次（手动执行，不会自动同步）：`node scripts/sync-upstream.mjs`。名字、分组、描述写在脚本的 `MAP` 里。
 
 ## 许可
 
