@@ -218,6 +218,8 @@ function buildReadme(catalog) {
   L.push('> 内容来自 [itshen/learn-ai](https://github.com/itshen/learn-ai) 课程各章的「复制 Skill」按钮（原仓库 AGPL-3.0）。');
   L.push('> 本仓库只做提取、补 frontmatter、按主题分组，正文保持原样；改动与出处见 [NOTICE.md](NOTICE.md)。');
   L.push('');
+  L.push('**在线浏览**：<https://qiang-maker.github.io/ai-skills/> —— 可搜索、按分类筛选、点开看全文并一键复制。');
+  L.push('');
   L.push('## 从哪开始');
   L.push('');
   L.push('| 你想干的事 | 跑这几个 |');
