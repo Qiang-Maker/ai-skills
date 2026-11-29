@@ -1,0 +1,546 @@
+{
+  "source": "https://github.com/itshen/learn-ai (slides/skill-data.js)",
+  "license": "AGPL-3.0",
+  "syncedAt": "2026-11-29",
+  "count": 39,
+  "skills": [
+    {
+      "name": "seo-geo-audit",
+      "upstreamKey": "seo",
+      "title": "网站 SEO + GEO 巡检与修复",
+      "category": "站点与获客",
+      "description": "当要给网站做一轮 SEO 与 GEO 巡检时使用：扫页面、审 title/description/canonical/sitemap/robots/结构化数据/llms.txt，逐项给证据并直接改代码。",
+      "file": "skills/seo-geo-audit/SKILL.md",
+      "chars": 1436,
+      "coursePages": [
+        "seo-2",
+        "seo-3",
+        "seo-5",
+        "seo-final"
+      ]
+    },
+    {
+      "name": "ui-taste-audit",
+      "upstreamKey": "taste",
+      "title": "界面审美体检与修复",
+      "category": "视觉与交互",
+      "description": "当界面觉得丑但说不清哪里丑时使用：按层级、间距、颜色、字重、圆角等可量化判据审界面，逐项给证据并修复。",
+      "file": "skills/ui-taste-audit/SKILL.md",
+      "chars": 814,
+      "coursePages": [
+        "taste-1",
+        "taste-2",
+        "taste-3",
+        "taste-4",
+        "taste-5",
+        "taste-6",
+        "taste-final"
+      ]
+    },
+    {
+      "name": "interaction-audit",
+      "upstreamKey": "ixd",
+      "title": "交互巡检与修复",
+      "category": "视觉与交互",
+      "description": "当要给产品做交互验收时使用：通读前端代码，按 13 项清单查三态、防错、流程、控件与文案，按「现象 + 判据 + 改法」输出。",
+      "file": "skills/interaction-audit/SKILL.md",
+      "chars": 942,
+      "coursePages": [
+        "ixd-1",
+        "ixd-2",
+        "ixd-3",
+        "ixd-4",
+        "ixd-5",
+        "ixd-6",
+        "ixd-7",
+        "ixd-final"
+      ]
+    },
+    {
+      "name": "design-token-extraction",
+      "upstreamKey": "designtokens",
+      "title": "提炼设计变量，揪出裸值",
+      "category": "视觉与交互",
+      "description": "当样式里全是魔法数字、改一处崩一片时使用：从 CSS/Tailwind/主题文件提炼变量，列出散落的裸值并收敛。",
+      "file": "skills/design-token-extraction/SKILL.md",
+      "chars": 588,
+      "coursePages": [
+        "taste-7",
+        "taste-8"
+      ]
+    },
+    {
+      "name": "css-convergence-audit",
+      "upstreamKey": "cssconverge",
+      "title": "样式收敛审计",
+      "category": "视觉与交互",
+      "description": "当同一种控件攒了好几套 CSS 时使用：先出样式欠债清单给人看，再分批合并收敛，不直接动代码。",
+      "file": "skills/css-convergence-audit/SKILL.md",
+      "chars": 1520,
+      "coursePages": [
+        "vibe-3b"
+      ]
+    },
+    {
+      "name": "image-prompt-rewrite",
+      "upstreamKey": "imgprompt",
+      "title": "重写生图提示词",
+      "category": "视觉与交互",
+      "description": "当生图结果不稳、提示词只会堆形容词时使用：用构图、光影、镜头、色彩的视觉语言重写。",
+      "file": "skills/image-prompt-rewrite/SKILL.md",
+      "chars": 469,
+      "coursePages": [
+        "taste-9"
+      ]
+    },
+    {
+      "name": "reference-ui-dissection",
+      "upstreamKey": "refdissect",
+      "title": "拆解参考界面成规格",
+      "category": "视觉与交互",
+      "description": "当拿到好看的参考却复刻不出来时使用：按固定顺序拆布局、层级、间距、配色与交互，输出能直接执行的规格。",
+      "file": "skills/reference-ui-dissection/SKILL.md",
+      "chars": 466,
+      "coursePages": [
+        "taste-10",
+        "taste-11"
+      ]
+    },
+    {
+      "name": "interaction-spec-template",
+      "upstreamKey": "ixdspec",
+      "title": "交互规格模板",
+      "category": "视觉与交互",
+      "description": "当需求只有功能清单、Agent 写出来总缺状态时使用：把需求写成五态齐全、边界与异常说死的交互规格。",
+      "file": "skills/interaction-spec-template/SKILL.md",
+      "chars": 510,
+      "coursePages": [
+        "ixd-8",
+        "ixd-9"
+      ]
+    },
+    {
+      "name": "component-playground",
+      "upstreamKey": "playground",
+      "title": "给项目搭组件 PlayGround",
+      "category": "视觉与交互",
+      "description": "当调一个组件要跑完整流程、UI 改动影响面太大时使用：搭一个隔离的组件试衣间。",
+      "file": "skills/component-playground/SKILL.md",
+      "chars": 524,
+      "coursePages": [
+        "vibe-3"
+      ]
+    },
+    {
+      "name": "user-psychology-audit",
+      "upstreamKey": "psy",
+      "title": "用户心理巡检",
+      "category": "用户心理与体验",
+      "description": "当要检查产品的等待、信任、犯错与付费时刻时使用：扫代码审计用户心理设计缺口并给出改法。",
+      "file": "skills/user-psychology-audit/SKILL.md",
+      "chars": 891,
+      "coursePages": [
+        "psy-5",
+        "psy-6",
+        "psy-final"
+      ]
+    },
+    {
+      "name": "waiting-ux-audit",
+      "upstreamKey": "waitux",
+      "title": "等待体验审计",
+      "category": "用户心理与体验",
+      "description": "当用户抱怨慢、等待像黑箱时使用：审计每个等待点的反馈、进度、可中断与预期管理。",
+      "file": "skills/waiting-ux-audit/SKILL.md",
+      "chars": 478,
+      "coursePages": [
+        "6-4",
+        "9-9",
+        "psy-2",
+        "psy-3"
+      ]
+    },
+    {
+      "name": "token-cost-audit",
+      "upstreamKey": "cost",
+      "title": "Token 成本审计",
+      "category": "成本与性能",
+      "description": "当要查清 AI 应用的钱花在哪、怎么降本时使用：统计输入量、轮次与 I/O 比，按架构、历史、语义、输出四层审计并修复。",
+      "file": "skills/token-cost-audit/SKILL.md",
+      "chars": 913,
+      "coursePages": [
+        "8-4",
+        "cost-eval",
+        "cost-final"
+      ]
+    },
+    {
+      "name": "kv-cache-audit",
+      "upstreamKey": "kvcache",
+      "title": "缓存机会审计",
+      "category": "成本与性能",
+      "description": "当要查 AI 应用有没有重复计算、缓存有没有打中时使用：扫模型调用点，找前缀不稳、重复拼装与该缓存没缓存的地方。",
+      "file": "skills/kv-cache-audit/SKILL.md",
+      "chars": 592,
+      "coursePages": [
+        "8-2",
+        "8-2b",
+        "8-8",
+        "9-22",
+        "cost-11",
+        "ds-6"
+      ]
+    },
+    {
+      "name": "complexity-audit",
+      "upstreamKey": "bigo",
+      "title": "复杂度隐患扫描",
+      "category": "成本与性能",
+      "description": "当要预防数据量涨十倍就炸时使用：扫热点路径，标出嵌套循环、重复遍历、N+1 查询等复杂度隐患。",
+      "file": "skills/complexity-audit/SKILL.md",
+      "chars": 423,
+      "coursePages": [
+        "algo-1",
+        "algo-build"
+      ]
+    },
+    {
+      "name": "hashmap-scan",
+      "upstreamKey": "hashscan",
+      "title": "找出该用哈希表的线性查找",
+      "category": "成本与性能",
+      "description": "当代码里满是列表遍历查找、性能随数据量下降时使用：扫出可换成 Map/Set 的线性查找并修复。",
+      "file": "skills/hashmap-scan/SKILL.md",
+      "chars": 462,
+      "coursePages": [
+        "ds-5"
+      ]
+    },
+    {
+      "name": "hallucination-guardrail",
+      "upstreamKey": "hallu",
+      "title": "幻觉防线审计",
+      "category": "大模型原理与防线",
+      "description": "当要把模型输出直接给用户、担心它编造时使用：审计所有 AI 出口的事实校验、引用、置信提示与兜底。",
+      "file": "skills/hallucination-guardrail/SKILL.md",
+      "chars": 496,
+      "coursePages": [
+        "1-2-hallucination",
+        "1-2-mitigation-prompt",
+        "ai-tips-verify"
+      ]
+    },
+    {
+      "name": "rag-audit",
+      "upstreamKey": "rag",
+      "title": "RAG 链路体检",
+      "category": "大模型原理与防线",
+      "description": "当检索效果差、答非所问时使用：查分块、嵌入、检索、重排、拼装与引用一致性，逐项给证据并修复。",
+      "file": "skills/rag-audit/SKILL.md",
+      "chars": 526,
+      "coursePages": [
+        "1-2-mitigation-rag",
+        "10-17",
+        "ds-10",
+        "rag-advanced"
+      ]
+    },
+    {
+      "name": "minimal-eval-harness",
+      "upstreamKey": "evalmin",
+      "title": "搭一套最小评测",
+      "category": "大模型原理与防线",
+      "description": "当改提示词全凭感觉、需要一套能跑的评测时使用：挑核心功能建数据集、判分与回归流程，当天可跑。",
+      "file": "skills/minimal-eval-harness/SKILL.md",
+      "chars": 478,
+      "coursePages": [
+        "1-2-mitigation-eval",
+        "10-10",
+        "10-8",
+        "10-9",
+        "build-4"
+      ]
+    },
+    {
+      "name": "context-management-audit",
+      "upstreamKey": "context",
+      "title": "上下文管理审计",
+      "category": "Agent 工程",
+      "description": "当上下文塞满、长对话失忆时使用：审计每一处往模型塞内容的地方，检查预算、截断、摘要与历史管理。",
+      "file": "skills/context-management-audit/SKILL.md",
+      "chars": 530,
+      "coursePages": [
+        "10-3",
+        "10-4",
+        "5-2",
+        "7-3b",
+        "9-11",
+        "9-12",
+        "9-14"
+      ]
+    },
+    {
+      "name": "system-prompt-refactor",
+      "upstreamKey": "sysprompt",
+      "title": "System Prompt 重构",
+      "category": "Agent 工程",
+      "description": "当系统提示词又长又乱、还占着缓存前缀时使用：把提示词当代码审，拆结构、去冗余、稳前缀、控 token。",
+      "file": "skills/system-prompt-refactor/SKILL.md",
+      "chars": 530,
+      "coursePages": [
+        "8-3",
+        "9-19",
+        "9-20"
+      ]
+    },
+    {
+      "name": "agent-tool-audit",
+      "upstreamKey": "aci",
+      "title": "Agent 工具定义审计（ACI）",
+      "category": "Agent 工程",
+      "description": "当 Agent 用错工具、参数乱填时使用：审计全部 function calling / MCP 定义的命名、描述与参数约束，重写不合格的。",
+      "file": "skills/agent-tool-audit/SKILL.md",
+      "chars": 582,
+      "coursePages": [
+        "10-5",
+        "10-7",
+        "7-2",
+        "7-2b",
+        "9-30",
+        "9-32"
+      ]
+    },
+    {
+      "name": "agent-loop-guardrail",
+      "upstreamKey": "guardrail",
+      "title": "Agent 循环熔断检查",
+      "category": "Agent 工程",
+      "description": "当 Agent 卡死或空转烧钱时使用：检查最大轮次、超时、重复调用检测、预算上限与人工接管。",
+      "file": "skills/agent-loop-guardrail/SKILL.md",
+      "chars": 511,
+      "coursePages": [
+        "7-4b",
+        "9-7",
+        "9-8",
+        "cost-8"
+      ]
+    },
+    {
+      "name": "agent-security-audit",
+      "upstreamKey": "sandbox",
+      "title": "密钥与越权安全检查",
+      "category": "Agent 工程",
+      "description": "当担心 AI 应用泄密或越权时使用：扫密钥硬编码、工具权限、文件与网络访问边界、提示词泄露面。",
+      "file": "skills/agent-security-audit/SKILL.md",
+      "chars": 546,
+      "coursePages": [
+        "10-15",
+        "10-16",
+        "7-4c"
+      ]
+    },
+    {
+      "name": "workflow-vs-agent",
+      "upstreamKey": "patterns",
+      "title": "Workflow 还是 Agent：选型评估",
+      "category": "Agent 工程",
+      "description": "当拿不准功能该用固定流程还是自主 Agent 时使用：按可控性、成本与任务确定性给判据和改法。",
+      "file": "skills/workflow-vs-agent/SKILL.md",
+      "chars": 679,
+      "coursePages": [
+        "10-1",
+        "10-2"
+      ]
+    },
+    {
+      "name": "prompt-audit",
+      "upstreamKey": "promptcraft",
+      "title": "提示词审计",
+      "category": "Agent 工程",
+      "description": "当提示词写得随缘、效果不稳时使用：找出写死在代码里的提示词，按角色、任务、约束、示例与输出格式逐条审计改写。",
+      "file": "skills/prompt-audit/SKILL.md",
+      "chars": 454,
+      "coursePages": [
+        "6-1",
+        "6-2"
+      ]
+    },
+    {
+      "name": "prompt-injection-audit",
+      "upstreamKey": "injection",
+      "title": "提示词注入防线审计",
+      "category": "Agent 工程",
+      "description": "当外部内容会拼进提示词、担心被注入时使用：清点注入面，按输入隔离、权限最小化、输出校验三层逐层验。",
+      "file": "skills/prompt-injection-audit/SKILL.md",
+      "chars": 459,
+      "coursePages": [
+        "prompt-attack",
+        "prompt-attack-cases",
+        "prompt-defense"
+      ]
+    },
+    {
+      "name": "agent-memory-audit",
+      "upstreamKey": "memory",
+      "title": "记忆系统审计",
+      "category": "Agent 工程",
+      "description": "当记忆又贵又乱、或用户要反复自报家门时使用：审计记什么、怎么存、怎么取、冲突与遗忘策略。",
+      "file": "skills/agent-memory-audit/SKILL.md",
+      "chars": 512,
+      "coursePages": [
+        "7-3c",
+        "9-15",
+        "9-16",
+        "9-17"
+      ]
+    },
+    {
+      "name": "multi-agent-necessity",
+      "upstreamKey": "multiagent",
+      "title": "多 Agent 必要性评估",
+      "category": "Agent 工程",
+      "description": "当想上多 Agent、或已被多 Agent 拖慢时使用：用通信开销、状态同步与成本数据判断是否真的需要。",
+      "file": "skills/multi-agent-necessity/SKILL.md",
+      "chars": 545,
+      "coursePages": [
+        "7-6b",
+        "9-23"
+      ]
+    },
+    {
+      "name": "agent-observability",
+      "upstreamKey": "observe",
+      "title": "Agent 可观测性检查",
+      "category": "Agent 工程",
+      "description": "当 Agent 在生产里像黑箱、出事查不出原因时使用：补全调用链、工具日志、token 成本与失败归因。",
+      "file": "skills/agent-observability/SKILL.md",
+      "chars": 549,
+      "coursePages": [
+        "7-6c",
+        "9-29"
+      ]
+    },
+    {
+      "name": "model-failover-audit",
+      "upstreamKey": "failover",
+      "title": "模型故障容错检查",
+      "category": "Agent 工程",
+      "description": "当模型超时、限流、返回空或格式不对时使用：审计每个调用点的重试、降级、兜底与超时设置。",
+      "file": "skills/model-failover-audit/SKILL.md",
+      "chars": 524,
+      "coursePages": [
+        "9-4"
+      ]
+    },
+    {
+      "name": "vibe-coding-rules",
+      "upstreamKey": "vibe",
+      "title": "Vibe Coding 十条",
+      "category": "协作规则（写进 AGENTS.md）",
+      "description": "当要跟 Agent 定协作规矩时使用：十条覆盖先给计划、人工断点、小步提交、质量底线、破坏性操作与文档沉淀。",
+      "file": "skills/vibe-coding-rules/SKILL.md",
+      "chars": 613,
+      "coursePages": [
+        "build-6",
+        "vibe-1",
+        "vibe-final"
+      ]
+    },
+    {
+      "name": "four-step-rule",
+      "upstreamKey": "fourstep",
+      "title": "动手前先复述、写 PRD、拿许可",
+      "category": "协作规则（写进 AGENTS.md）",
+      "description": "当要约束 Agent 动手前先对齐时使用：复述需求、写一页 PRD、拿到许可再写代码。",
+      "file": "skills/four-step-rule/SKILL.md",
+      "chars": 540,
+      "coursePages": [
+        "vibe-2"
+      ]
+    },
+    {
+      "name": "comment-rule",
+      "upstreamKey": "comments",
+      "title": "注释三要素与删码先问",
+      "category": "协作规则（写进 AGENTS.md）",
+      "description": "当代码缺注释、或注释与实现不符时使用：定下注释写什么，并回头补齐现有代码。",
+      "file": "skills/comment-rule/SKILL.md",
+      "chars": 527,
+      "coursePages": [
+        "vibe-4"
+      ]
+    },
+    {
+      "name": "debug-rule",
+      "upstreamKey": "debugrule",
+      "title": "先 Log 再改码",
+      "category": "协作规则（写进 AGENTS.md）",
+      "description": "当 Agent 靠猜修 bug、越修越乱时使用：禁止猜测性修复，先加日志定位再改。",
+      "file": "skills/debug-rule/SKILL.md",
+      "chars": 517,
+      "coursePages": [
+        "vibe-5"
+      ]
+    },
+    {
+      "name": "no-partial-delivery",
+      "upstreamKey": "nopartial",
+      "title": "不接受分期交付",
+      "category": "协作规则（写进 AGENTS.md）",
+      "description": "当交付总是半成品、留一堆 TODO 时使用：不交半成品，做不完就缩小范围。",
+      "file": "skills/no-partial-delivery/SKILL.md",
+      "chars": 520,
+      "coursePages": [
+        "vibe-6"
+      ]
+    },
+    {
+      "name": "destructive-ops-gate",
+      "upstreamKey": "destructive",
+      "title": "破坏性操作三道闸",
+      "category": "协作规则（写进 AGENTS.md）",
+      "description": "当涉及删文件、删数据、改配置或强制推送时使用：先说影响、等明确同意、确认可回退。",
+      "file": "skills/destructive-ops-gate/SKILL.md",
+      "chars": 478,
+      "coursePages": [
+        "vibe-9"
+      ]
+    },
+    {
+      "name": "long-chat-rule",
+      "upstreamKey": "longchat",
+      "title": "长对话锚定与中文写作",
+      "category": "协作规则（写进 AGENTS.md）",
+      "description": "当长对话跑偏、输出带 AI 腔时使用：超过 10 轮先复述目标，并按中文写作规范输出。",
+      "file": "skills/long-chat-rule/SKILL.md",
+      "chars": 618,
+      "coursePages": [
+        "vibe-10"
+      ]
+    },
+    {
+      "name": "four-project-docs",
+      "upstreamKey": "projdocs",
+      "title": "建立四份项目文档",
+      "category": "协作规则（写进 AGENTS.md）",
+      "description": "当 git log 说不清「为什么这么设计」时使用：建 FEATURES / CHANGELOG / RELEASE_NOTES / METHODOLOGY 并纳入规则。",
+      "file": "skills/four-project-docs/SKILL.md",
+      "chars": 564,
+      "coursePages": [
+        "vibe-7"
+      ]
+    },
+    {
+      "name": "project-env-facts",
+      "upstreamKey": "envrule",
+      "title": "环境事实写进规则文件",
+      "category": "协作规则（写进 AGENTS.md）",
+      "description": "当每开新对话都要重复交代技术栈、模型与超时或已知坑时使用：扫项目，把环境事实固化进规则文件。",
+      "file": "skills/project-env-facts/SKILL.md",
+      "chars": 548,
+      "coursePages": [
+        "vibe-8"
+      ]
+    }
+  ]
+}

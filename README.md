@@ -1,0 +1,120 @@
+# AI Skills 集合
+
+39 份「审计 + 修复」型任务提示词的集合，每个都是一份可直接加载的 Agent Skill。
+它们的共同要求是：先扫你的项目，再按可核对的清单逐项给证据（文件名 + 行号），能改的直接改，最后按固定格式报账——所以不容易用「感觉更好了」糊弄过去。
+
+内容来自 [itshen/learn-ai](https://github.com/itshen/learn-ai) 课程各章的「复制 Skill」按钮（原仓库 AGPL-3.0）。
+本仓库只做提取、补 frontmatter、按主题分组，正文保持原样；改动与出处见 [NOTICE.md](NOTICE.md)。
+
+## 怎么用
+
+### Claude Code / Cursor
+
+把需要的目录拷进 skills 目录，重启会话后按名字或直接说需求触发：
+
+- 全局：`~/.claude/skills/<name>/SKILL.md`
+- 项目级：`<repo>/.claude/skills/<name>/SKILL.md`
+
+### DeepSeek Harness
+
+DSH 的 skill 同样是「一个目录 + SKILL.md（YAML frontmatter：name / description）」。
+把 `skills/` 下需要的目录挂进你在用的 agent preset 的 skills 目录即可。
+
+### 任何 Agent（不装也行）
+
+打开对应 `skills/<name>/SKILL.md`，把正文复制给 Agent，效果一样。
+
+> 有几条是「规则型」（见最后一组）：它们的正文会要求 Agent 把规则写进 `AGENTS.md` 或 `.cursor/rules/`。
+> 建议先单独跑一次让它落盘，之后就不再需要每次都加载。
+
+## 目录
+
+### 站点与获客（1）
+
+| Skill | 干什么 |
+|---|---|
+| [`seo-geo-audit`](skills/seo-geo-audit/SKILL.md) | **网站 SEO + GEO 巡检与修复** — 当要给网站做一轮 SEO 与 GEO 巡检时使用：扫页面、审 title/description/canonical/sitemap/robots/结构化数据/llms.txt，逐项给证据并直接改代码。 |
+
+### 视觉与交互（8）
+
+| Skill | 干什么 |
+|---|---|
+| [`ui-taste-audit`](skills/ui-taste-audit/SKILL.md) | **界面审美体检与修复** — 当界面觉得丑但说不清哪里丑时使用：按层级、间距、颜色、字重、圆角等可量化判据审界面，逐项给证据并修复。 |
+| [`interaction-audit`](skills/interaction-audit/SKILL.md) | **交互巡检与修复** — 当要给产品做交互验收时使用：通读前端代码，按 13 项清单查三态、防错、流程、控件与文案，按「现象 + 判据 + 改法」输出。 |
+| [`design-token-extraction`](skills/design-token-extraction/SKILL.md) | **提炼设计变量，揪出裸值** — 当样式里全是魔法数字、改一处崩一片时使用：从 CSS/Tailwind/主题文件提炼变量，列出散落的裸值并收敛。 |
+| [`css-convergence-audit`](skills/css-convergence-audit/SKILL.md) | **样式收敛审计** — 当同一种控件攒了好几套 CSS 时使用：先出样式欠债清单给人看，再分批合并收敛，不直接动代码。 |
+| [`image-prompt-rewrite`](skills/image-prompt-rewrite/SKILL.md) | **重写生图提示词** — 当生图结果不稳、提示词只会堆形容词时使用：用构图、光影、镜头、色彩的视觉语言重写。 |
+| [`reference-ui-dissection`](skills/reference-ui-dissection/SKILL.md) | **拆解参考界面成规格** — 当拿到好看的参考却复刻不出来时使用：按固定顺序拆布局、层级、间距、配色与交互，输出能直接执行的规格。 |
+| [`interaction-spec-template`](skills/interaction-spec-template/SKILL.md) | **交互规格模板** — 当需求只有功能清单、Agent 写出来总缺状态时使用：把需求写成五态齐全、边界与异常说死的交互规格。 |
+| [`component-playground`](skills/component-playground/SKILL.md) | **给项目搭组件 PlayGround** — 当调一个组件要跑完整流程、UI 改动影响面太大时使用：搭一个隔离的组件试衣间。 |
+
+### 用户心理与体验（2）
+
+| Skill | 干什么 |
+|---|---|
+| [`user-psychology-audit`](skills/user-psychology-audit/SKILL.md) | **用户心理巡检** — 当要检查产品的等待、信任、犯错与付费时刻时使用：扫代码审计用户心理设计缺口并给出改法。 |
+| [`waiting-ux-audit`](skills/waiting-ux-audit/SKILL.md) | **等待体验审计** — 当用户抱怨慢、等待像黑箱时使用：审计每个等待点的反馈、进度、可中断与预期管理。 |
+
+### 成本与性能（4）
+
+| Skill | 干什么 |
+|---|---|
+| [`token-cost-audit`](skills/token-cost-audit/SKILL.md) | **Token 成本审计** — 当要查清 AI 应用的钱花在哪、怎么降本时使用：统计输入量、轮次与 I/O 比，按架构、历史、语义、输出四层审计并修复。 |
+| [`kv-cache-audit`](skills/kv-cache-audit/SKILL.md) | **缓存机会审计** — 当要查 AI 应用有没有重复计算、缓存有没有打中时使用：扫模型调用点，找前缀不稳、重复拼装与该缓存没缓存的地方。 |
+| [`complexity-audit`](skills/complexity-audit/SKILL.md) | **复杂度隐患扫描** — 当要预防数据量涨十倍就炸时使用：扫热点路径，标出嵌套循环、重复遍历、N+1 查询等复杂度隐患。 |
+| [`hashmap-scan`](skills/hashmap-scan/SKILL.md) | **找出该用哈希表的线性查找** — 当代码里满是列表遍历查找、性能随数据量下降时使用：扫出可换成 Map/Set 的线性查找并修复。 |
+
+### 大模型原理与防线（3）
+
+| Skill | 干什么 |
+|---|---|
+| [`hallucination-guardrail`](skills/hallucination-guardrail/SKILL.md) | **幻觉防线审计** — 当要把模型输出直接给用户、担心它编造时使用：审计所有 AI 出口的事实校验、引用、置信提示与兜底。 |
+| [`rag-audit`](skills/rag-audit/SKILL.md) | **RAG 链路体检** — 当检索效果差、答非所问时使用：查分块、嵌入、检索、重排、拼装与引用一致性，逐项给证据并修复。 |
+| [`minimal-eval-harness`](skills/minimal-eval-harness/SKILL.md) | **搭一套最小评测** — 当改提示词全凭感觉、需要一套能跑的评测时使用：挑核心功能建数据集、判分与回归流程，当天可跑。 |
+
+### Agent 工程（12）
+
+| Skill | 干什么 |
+|---|---|
+| [`context-management-audit`](skills/context-management-audit/SKILL.md) | **上下文管理审计** — 当上下文塞满、长对话失忆时使用：审计每一处往模型塞内容的地方，检查预算、截断、摘要与历史管理。 |
+| [`system-prompt-refactor`](skills/system-prompt-refactor/SKILL.md) | **System Prompt 重构** — 当系统提示词又长又乱、还占着缓存前缀时使用：把提示词当代码审，拆结构、去冗余、稳前缀、控 token。 |
+| [`agent-tool-audit`](skills/agent-tool-audit/SKILL.md) | **Agent 工具定义审计（ACI）** — 当 Agent 用错工具、参数乱填时使用：审计全部 function calling / MCP 定义的命名、描述与参数约束，重写不合格的。 |
+| [`agent-loop-guardrail`](skills/agent-loop-guardrail/SKILL.md) | **Agent 循环熔断检查** — 当 Agent 卡死或空转烧钱时使用：检查最大轮次、超时、重复调用检测、预算上限与人工接管。 |
+| [`agent-security-audit`](skills/agent-security-audit/SKILL.md) | **密钥与越权安全检查** — 当担心 AI 应用泄密或越权时使用：扫密钥硬编码、工具权限、文件与网络访问边界、提示词泄露面。 |
+| [`workflow-vs-agent`](skills/workflow-vs-agent/SKILL.md) | **Workflow 还是 Agent：选型评估** — 当拿不准功能该用固定流程还是自主 Agent 时使用：按可控性、成本与任务确定性给判据和改法。 |
+| [`prompt-audit`](skills/prompt-audit/SKILL.md) | **提示词审计** — 当提示词写得随缘、效果不稳时使用：找出写死在代码里的提示词，按角色、任务、约束、示例与输出格式逐条审计改写。 |
+| [`prompt-injection-audit`](skills/prompt-injection-audit/SKILL.md) | **提示词注入防线审计** — 当外部内容会拼进提示词、担心被注入时使用：清点注入面，按输入隔离、权限最小化、输出校验三层逐层验。 |
+| [`agent-memory-audit`](skills/agent-memory-audit/SKILL.md) | **记忆系统审计** — 当记忆又贵又乱、或用户要反复自报家门时使用：审计记什么、怎么存、怎么取、冲突与遗忘策略。 |
+| [`multi-agent-necessity`](skills/multi-agent-necessity/SKILL.md) | **多 Agent 必要性评估** — 当想上多 Agent、或已被多 Agent 拖慢时使用：用通信开销、状态同步与成本数据判断是否真的需要。 |
+| [`agent-observability`](skills/agent-observability/SKILL.md) | **Agent 可观测性检查** — 当 Agent 在生产里像黑箱、出事查不出原因时使用：补全调用链、工具日志、token 成本与失败归因。 |
+| [`model-failover-audit`](skills/model-failover-audit/SKILL.md) | **模型故障容错检查** — 当模型超时、限流、返回空或格式不对时使用：审计每个调用点的重试、降级、兜底与超时设置。 |
+
+### 协作规则（写进 AGENTS.md）（9）
+
+| Skill | 干什么 |
+|---|---|
+| [`vibe-coding-rules`](skills/vibe-coding-rules/SKILL.md) | **Vibe Coding 十条** — 当要跟 Agent 定协作规矩时使用：十条覆盖先给计划、人工断点、小步提交、质量底线、破坏性操作与文档沉淀。 |
+| [`four-step-rule`](skills/four-step-rule/SKILL.md) | **动手前先复述、写 PRD、拿许可** — 当要约束 Agent 动手前先对齐时使用：复述需求、写一页 PRD、拿到许可再写代码。 |
+| [`comment-rule`](skills/comment-rule/SKILL.md) | **注释三要素与删码先问** — 当代码缺注释、或注释与实现不符时使用：定下注释写什么，并回头补齐现有代码。 |
+| [`debug-rule`](skills/debug-rule/SKILL.md) | **先 Log 再改码** — 当 Agent 靠猜修 bug、越修越乱时使用：禁止猜测性修复，先加日志定位再改。 |
+| [`no-partial-delivery`](skills/no-partial-delivery/SKILL.md) | **不接受分期交付** — 当交付总是半成品、留一堆 TODO 时使用：不交半成品，做不完就缩小范围。 |
+| [`destructive-ops-gate`](skills/destructive-ops-gate/SKILL.md) | **破坏性操作三道闸** — 当涉及删文件、删数据、改配置或强制推送时使用：先说影响、等明确同意、确认可回退。 |
+| [`long-chat-rule`](skills/long-chat-rule/SKILL.md) | **长对话锚定与中文写作** — 当长对话跑偏、输出带 AI 腔时使用：超过 10 轮先复述目标，并按中文写作规范输出。 |
+| [`four-project-docs`](skills/four-project-docs/SKILL.md) | **建立四份项目文档** — 当 git log 说不清「为什么这么设计」时使用：建 FEATURES / CHANGELOG / RELEASE_NOTES / METHODOLOGY 并纳入规则。 |
+| [`project-env-facts`](skills/project-env-facts/SKILL.md) | **环境事实写进规则文件** — 当每开新对话都要重复交代技术栈、模型与超时或已知坑时使用：扫项目，把环境事实固化进规则文件。 |
+
+## 维护
+
+上游改了内容，重新生成即可（正文、目录、catalog 一起更新）：
+
+```bash
+node scripts/sync-upstream.mjs            # 从 GitHub 拉最新
+node scripts/sync-upstream.mjs --from x.js  # 用本地文件
+```
+
+名字、分组、描述写在 `scripts/sync-upstream.mjs` 的 `MAP` 里；想加自己的 skill，直接建目录，不用改脚本。
+
+## 许可
+
+正文来自 AGPL-3.0 的 [itshen/learn-ai](https://github.com/itshen/learn-ai)，本仓库同样以 **AGPL-3.0** 发布，见 [LICENSE](LICENSE)。
+二次分发或改造后提供服务，需要保留同样的开源义务与出处。
