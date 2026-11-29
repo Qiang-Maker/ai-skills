@@ -1,10 +1,29 @@
 # AI Skills 集合
 
-39 份「审计 + 修复」型任务提示词的集合，每个都是一份可直接加载的 Agent Skill。
-它们的共同要求是：先扫你的项目，再按可核对的清单逐项给证据（文件名 + 行号），能改的直接改，最后按固定格式报账——所以不容易用「感觉更好了」糊弄过去。
+给 AI 产品做体检的 39 份 Skill：站点 SEO/GEO、审美、交互、成本、RAG、Agent 工程、协作规则。
 
-内容来自 [itshen/learn-ai](https://github.com/itshen/learn-ai) 课程各章的「复制 Skill」按钮（原仓库 AGPL-3.0）。
-本仓库只做提取、补 frontmatter、按主题分组，正文保持原样；改动与出处见 [NOTICE.md](NOTICE.md)。
+每一份都是一段能直接交给 Coding Agent 执行的巡检任务。它的共同结构是：
+
+1. **先扫描**你的项目，列清有哪些页面、调用点、提示词、工具定义；
+2. **按清单逐项判**，每条只给「通过 / 不通过 + 证据（文件名 + 行号）」，判据全是可量化的；
+3. **能改的直接改**，一次只动一类问题，改完说明改了什么；
+4. **最后报账**：已修复 / 待你手动做 / 当前基线数字。
+
+所以它没法用「感觉更好了」交差，也不用你自己想检查项——清单已经写死了。
+
+这不是代码库，没有依赖要装：拷目录就能用，或者直接复制正文贴给任何一个 Agent。
+
+> 内容来自 [itshen/learn-ai](https://github.com/itshen/learn-ai) 课程各章的「复制 Skill」按钮（原仓库 AGPL-3.0）。
+> 本仓库只做提取、补 frontmatter、按主题分组，正文保持原样；改动与出处见 [NOTICE.md](NOTICE.md)。
+
+## 从哪开始
+
+| 你想干的事 | 跑这几个 |
+|---|---|
+| 网站上线前体检 | `seo-geo-audit` → `ui-taste-audit` → `interaction-audit` |
+| AI 应用降本 | `token-cost-audit` → `kv-cache-audit` → `context-management-audit` |
+| Agent 跑不稳 | `agent-loop-guardrail` → `agent-tool-audit` → `prompt-injection-audit` |
+| 给项目立规矩 | `vibe-coding-rules`（先跑这条落盘）→ 其余规则按需 |
 
 ## 怎么用
 
