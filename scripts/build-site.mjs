@@ -173,6 +173,7 @@ h1 em{font-style:normal;background:linear-gradient(transparent 64%,var(--signal)
 /* masonry list */
 main{padding:var(--sp-7) 0 var(--sp-9);scroll-margin-top:180px}
 .masonry{display:flex;gap:var(--sp-4);align-items:flex-start}
+.masonry.no-anim .card{animation:none}
 .mcol{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:var(--sp-4)}
 .card{animation:cardIn .3s ease both}
 @keyframes cardIn{from{opacity:0}to{opacity:1}}
@@ -419,7 +420,8 @@ const JS = `
   });
 
   /* 瀑布流：按 01→39 的顺序，每张放进当前最短的那一列 */
-  function masonry(){
+  function masonry(animate){
+    grid.classList.toggle('no-anim', !animate);
     var cards = allCards.filter(function(c){ return c.style.display !== 'none'; });
     var w = grid.clientWidth;
     var cols = w >= 980 ? 3 : (w >= 640 ? 2 : 1);
@@ -432,7 +434,7 @@ const JS = `
     }
     cards.forEach(function(c, idx){
       // 按序号轮流落列：横向读仍是 01 02 03 / 04 05 06，纵向各自成瀑布
-      c.style.animationDelay = Math.min(idx * 16, 240) + 'ms';
+      if(animate) c.style.animationDelay = Math.min(idx * 16, 240) + 'ms';
       boxes[idx % cols].appendChild(c);
     });
   }
@@ -451,7 +453,7 @@ const JS = `
     [].forEach.call(chipBar.children, function(x){ x.classList.toggle('on', x.dataset.group === activeGroup); });
     countEl.textContent = shown === DATA.total ? (DATA.total + ' SKILLS') : (shown + ' / ' + DATA.total + ' SKILLS');
     emptyEl.classList.toggle('on', shown === 0);
-    masonry();
+    masonry(true);
   }
   function filterBy(g){ activeGroup = g; apply(); saveFilter(); }
 
@@ -475,9 +477,8 @@ const JS = `
   var rz;
   window.addEventListener('resize', function(){
     clearTimeout(rz);
-    rz = setTimeout(masonry, 120);
+    rz = setTimeout(function(){ masonry(false); }, 120);
   });
-  window.addEventListener('load', function(){ setTimeout(masonry, 60); });
 
   /* 滚动定位：跳过吸顶的筛选条，别把第一张卡挡住 */
   function stickyH(){
