@@ -127,19 +127,19 @@ h1 em{font-style:normal;background:linear-gradient(transparent 64%,var(--signal)
 .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .count{margin-left:auto;font:500 var(--fs-11)/1 var(--mono);letter-spacing:.12em;color:var(--muted)}
 
-/* masonry list */
+/* 卡片网格：等高、行对齐，序号读起来是 01 02 03 一排 */
 main{padding:var(--sp-7) 0 var(--sp-9);scroll-margin-top:180px}
-.masonry{display:flex;gap:var(--sp-4);align-items:flex-start}
-.masonry.no-anim .card{animation:none}
-.mcol{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:var(--sp-4)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-4);align-items:stretch}
+@media(max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.cards{grid-template-columns:1fr}}
 .card{animation:cardIn .3s ease both}
 @keyframes cardIn{from{opacity:0}to{opacity:1}}
-@media(max-width:640px){.masonry{display:block}}
 
-.card{position:relative;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-5) var(--sp-5) var(--sp-4);
+.card{position:relative;display:flex;flex-direction:column;gap:var(--sp-3);height:100%;padding:var(--sp-5) var(--sp-5) var(--sp-4);
   background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);transition:.2s;cursor:pointer}
 .card:hover{transform:translateY(-2px);border-color:rgba(40,108,187,.5);box-shadow:0 16px 34px -24px rgba(17,26,32,.55)}
 .card:hover .card-no{color:var(--blue)}
+.card:hover h3{color:var(--blue)}
 .card-top{display:flex;align-items:center;gap:var(--sp-2)}
 .card-no{font:600 var(--fs-11)/1 var(--mono);color:var(--blue);letter-spacing:.08em}
 .card-slug{font:500 var(--fs-11)/1 var(--mono);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -147,8 +147,10 @@ main{padding:var(--sp-7) 0 var(--sp-9);scroll-margin-top:180px}
 .card p{margin:0;font-size:var(--fs-13);line-height:1.7;color:var(--muted);
   display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .card-foot{margin-top:auto;display:flex;align-items:center;gap:var(--sp-2);padding-top:var(--sp-3);border-top:1px dashed var(--line)}
+.card-foot .num{white-space:nowrap}
+.card-foot .btn{margin-left:auto}
 .meta{font:500 var(--fs-11)/1 var(--mono);color:var(--muted);letter-spacing:.06em}
-.meta.tag{display:inline-flex;align-items:center;gap:var(--sp-2);min-width:0;max-width:56%;
+.meta.tag{display:inline-flex;align-items:center;gap:var(--sp-2);min-width:0;max-width:50%;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .meta.tag .dot{width:6px;height:6px}
 .act{margin-left:auto;display:flex;gap:var(--sp-2);flex:none}
@@ -201,35 +203,6 @@ footer{padding:var(--sp-8) 0 var(--sp-9)}
   display:grid;place-items:center;opacity:0;pointer-events:none;transform:translateY(8px);transition:.2s}
 .to-top.on{opacity:1;pointer-events:auto;transform:none}
 .to-top:hover{border-color:var(--ink)}
-
-/* drawer：卡片点开的简介面板 */
-.veil{position:fixed;inset:0;background:rgba(17,26,32,.42);opacity:0;pointer-events:none;transition:.22s;z-index:60}
-.veil.on{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--card);z-index:70;
-  transform:translateX(102%);transition:transform .28s cubic-bezier(.32,.72,0,1);display:flex;flex-direction:column;
-  border-left:1px solid var(--line);box-shadow:-30px 0 70px -50px rgba(17,26,32,.55)}
-.drawer.on{transform:none}
-.drawer:focus{outline:none}
-.d-head{position:relative;padding:var(--sp-5) var(--sp-5) var(--sp-5);border-bottom:1px solid var(--line)}
-.d-kicker{display:flex;align-items:center;gap:var(--sp-2);padding-right:var(--sp-8);
-  font:500 var(--fs-11)/1.4 var(--mono);letter-spacing:.06em;color:var(--muted);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-
-.d-head h2{margin:var(--sp-4) var(--sp-7) var(--sp-2) 0;font-size:var(--fs-24);line-height:1.4;font-family:var(--serif);font-weight:600}
-.d-head p{margin:0;font-size:var(--fs-13);color:var(--muted);line-height:1.75}
-.d-actions{display:flex;flex-direction:column;gap:var(--sp-2);margin-top:var(--sp-5)}
-.d-actions .btn{width:100%;justify-content:center}
-.d-actions .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
-.d-actions .btn.ghost:hover{border-color:var(--ink);background:var(--wash)}
-.d-foot{margin-top:auto;padding:var(--sp-4) var(--sp-5) var(--sp-5);border-top:1px dashed var(--line);
-  font-size:var(--fs-13);color:var(--muted);line-height:1.8}
-.d-foot code{font-family:var(--mono);font-size:var(--fs-11);background:var(--wash);padding:0 var(--sp-1);border-radius:var(--r-sm)}
-.d-toc{margin-top:var(--sp-5);padding-top:var(--sp-4);border-top:1px solid var(--line)}
-.d-toc .t{font:500 var(--fs-11)/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:var(--sp-3)}
-.d-toc a{display:flex;align-items:baseline;gap:var(--sp-2);padding:var(--sp-2) 0;font-size:var(--fs-13);color:var(--ink);border-bottom:1px dashed transparent}
-.d-toc a:hover{color:var(--blue)}
-.d-toc a i{font:500 var(--fs-11)/1 var(--mono);color:var(--muted);font-style:normal}
 
 /* reader：全屏阅读 */
 .reader{position:fixed;inset:0;z-index:80;background:var(--paper);display:flex;flex-direction:column;
@@ -354,7 +327,7 @@ footer{padding:var(--sp-8) 0 var(--sp-9)}
   </div>
 </div>
 
-<main class="wrap masonry" id="all-groups"></main>
+<main class="wrap cards" id="all-groups"></main>
 <div class="empty" id="empty">没有匹配的 Skill，换个关键词试试。</div>
 
 <section class="band" id="how">
@@ -377,7 +350,7 @@ footer{padding:var(--sp-8) 0 var(--sp-9)}
       <div class="step">
         <div class="k">03 / 任何 AGENT</div>
         <h3>直接复制正文</h3>
-        <p>不想装也行：点开任意一张卡，复制全文丢给 Agent，效果一样。</p>
+        <p>不想装也行：点开任意一张卡，在全文页复制正文丢给 Agent，效果一样。</p>
         <code>复制这个 Skill</code>
       </div>
     </div>
@@ -408,22 +381,6 @@ footer{padding:var(--sp-8) 0 var(--sp-9)}
 </footer>
 <button class="btn btn--icon to-top" id="to-top" type="button" aria-label="回到顶部">↑</button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<div class="veil" id="veil"></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" tabindex="-1">
-  <div class="d-head">
-    <div class="d-kicker"><span id="d-no"></span><span id="d-meta"></span></div>
-    <button class="btn btn--icon d-close" id="d-close" type="button" aria-label="关闭">✕</button>
-    <h2 id="d-title"></h2>
-    <p id="d-desc"></p>
-    <div class="d-actions">
-      <button class="btn" id="d-open" type="button">读全文 →</button>
-      <button class="btn btn--ghost" id="d-copy" type="button">复制 Skill</button>
-    </div>
-    <div class="d-toc" id="d-toc"></div>
-  </div>
-  <div class="d-foot">全文页支持目录跳转和阅读进度；列表卡片上的「全文」也能直接进。</div>
-</aside>
 
 <div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="r-h1" aria-hidden="true" tabindex="-1">
   <div class="r-bar">
@@ -509,16 +466,21 @@ footer{padding:var(--sp-8) 0 var(--sp-9)}
   function card(s){
     var c = el('article','card');
     var g = groupIndex[s.group] || { i: 1 };
+    c.tabIndex = 0;
+    c.setAttribute('role', 'link');
+    c.setAttribute('aria-label', '读全文：' + s.title);
     c.dataset.group = s.group;
+    c.dataset.name = s.name;
     c.dataset.search = (s.title + ' ' + s.name + ' ' + s.desc + ' ' + s.body).toLowerCase();
     c.innerHTML =
       '<div class="card-top"><span class="card-no">' + s.no + '</span><span class="card-slug">' + esc(s.name) + '</span></div>' +
       '<h3>' + esc(s.title) + '</h3>' +
       '<p>' + esc(s.desc) + '</p>' +
-      '<div class="card-foot"><span class="meta tag"><i class="dot g' + g.i + '"></i>' +
-        esc(s.group.replace('（写进 AGENTS.md）', '')) + '</span>' +
-      '<span class="act"><button class="btn btn--ghost btn--sm" data-copy="' + s.name + '" type="button">复制</button>' +
-      '<button class="btn btn--ghost btn--sm" data-open="' + s.name + '" type="button">全文</button></span></div>';
+      '<div class="card-foot">' +
+        '<span class="meta tag"><i class="dot g' + g.i + '"></i>' + esc(s.group.replace('（写进 AGENTS.md）', '')) + '</span>' +
+        '<span class="meta num">' + s.chars + ' 字 · ' + s.pages + ' 页</span>' +
+        '<button class="btn btn--ghost btn--sm" data-copy="' + s.name + '" type="button">复制</button>' +
+      '</div>';
     return c;
   }
 
@@ -533,41 +495,23 @@ footer{padding:var(--sp-8) 0 var(--sp-9)}
     });
   });
 
-  /* 瀑布流：按 01→39 的顺序，每张放进当前最短的那一列 */
-  function masonry(animate){
-    grid.classList.toggle('no-anim', !animate);
-    var cards = allCards.filter(function(c){ return c.style.display !== 'none'; });
-    var w = grid.clientWidth;
-    var cols = w >= 980 ? 3 : (w >= 640 ? 2 : 1);
-    grid.innerHTML = '';
-    var boxes = [];
-    for(var i = 0; i < cols; i++){
-      var col = el('div','mcol');
-      grid.appendChild(col);
-      boxes.push(col);
-    }
-    cards.forEach(function(c, idx){
-      // 按序号轮流落列：横向读仍是 01 02 03 / 04 05 06，纵向各自成瀑布
-      if(animate) c.style.animationDelay = Math.min(idx * 16, 240) + 'ms';
-      boxes[idx % cols].appendChild(c);
-    });
-  }
-
   /* 一套筛选状态：chips、hero 目录、空状态都走这里 */
   var activeGroup = 'all', keyword = '';
   function apply(){
-    var shown = 0;
+    var shown = 0, delay = 0;
     allCards.forEach(function(c){
       var okG = activeGroup === 'all' || c.dataset.group === activeGroup;
       var okK = !keyword || c.dataset.search.indexOf(keyword) >= 0;
       var ok = okG && okK;
       c.style.display = ok ? '' : 'none';
-      if(ok) shown++;
+      if(ok){
+        c.style.animationDelay = Math.min(delay++ * 14, 220) + 'ms';
+        shown++;
+      }
     });
     [].forEach.call(chipBar.children, function(x){ x.classList.toggle('on', x.dataset.group === activeGroup); });
     countEl.textContent = shown === DATA.total ? (DATA.total + ' SKILLS') : (shown + ' / ' + DATA.total + ' SKILLS');
     emptyEl.classList.toggle('on', shown === 0);
-    masonry(true);
   }
   function filterBy(g){ activeGroup = g; apply(); saveFilter(); }
 
@@ -588,11 +532,6 @@ footer{padding:var(--sp-8) 0 var(--sp-9)}
     if(saved.q){ search.value = saved.q; keyword = String(saved.q).trim().toLowerCase(); }
   })();
 
-  var rz;
-  window.addEventListener('resize', function(){
-    clearTimeout(rz);
-    rz = setTimeout(function(){ masonry(false); }, 120);
-  });
 
   /* 滚动定位：跳过吸顶的筛选条，别把第一张卡挡住 */
   function stickyH(){
@@ -618,7 +557,7 @@ footer{padding:var(--sp-8) 0 var(--sp-9)}
   /* 键盘：/ 聚焦搜索，Esc 清空 */
   document.addEventListener('keydown', function(e){
     var typing = /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
-    if(e.key === '/' && !typing && !reader.classList.contains('on') && !drawer.classList.contains('on')){
+    if(e.key === '/' && !typing && !reader.classList.contains('on')){
       e.preventDefault(); search.focus();
     }
     if(e.key === 'Escape' && document.activeElement === search && search.value){
@@ -657,55 +596,6 @@ footer{padding:var(--sp-8) 0 var(--sp-9)}
     say(btn, text, ok);
   }
 
-  /* ── 抽屉：卡片点开看简介 ── */
-  var veil = document.getElementById('veil'), drawer = document.getElementById('drawer');
-  var dTitle = document.getElementById('d-title'), dDesc = document.getElementById('d-desc');
-  var dMeta = document.getElementById('d-meta'), dNo = document.getElementById('d-no');
-  var dCopy = document.getElementById('d-copy'), dOpen = document.getElementById('d-open');
-  var dToc = document.getElementById('d-toc');
-  var current = null, lastFocus = null;
-
-  function openDrawer(name, trigger){
-    var s = byName[name]; if(!s) return;
-    current = s;
-    lastFocus = trigger || document.activeElement;
-    dNo.textContent = s.no;
-    dMeta.textContent = s.name + ' · ' + s.group;
-    dTitle.textContent = s.title;
-    dDesc.textContent = s.desc;
-    dCopy.textContent = '复制 Skill';
-    dCopy.classList.remove('done');
-    var heads = (s.body.match(/^##\s+(.+)$/gm) || []).map(function(x){ return x.replace(/^##\s+/, ''); });
-    dToc.innerHTML = heads.length
-      ? '<div class="t">本文包含</div>' + heads.map(function(h, i){
-          return '<a href="#" data-sec="' + i + '"><i>' + String(i + 1).padStart(2, '0') + '</i><span>' + esc(h) + '</span></a>';
-        }).join('')
-      : '';
-    veil.classList.add('on'); drawer.classList.add('on');
-    document.body.style.overflow = 'hidden';
-    drawer.focus();
-  }
-  function closeDrawer(){
-    veil.classList.remove('on'); drawer.classList.remove('on');
-    if(!reader.classList.contains('on')) document.body.style.overflow = '';
-    current = null;
-    if(lastFocus && lastFocus.focus) lastFocus.focus();
-    lastFocus = null;
-  }
-  veil.addEventListener('click', closeDrawer);
-  document.getElementById('d-close').addEventListener('click', closeDrawer);
-  dOpen.addEventListener('click', function(){ if(current) openReader(current.name, 'drawer'); });
-  dCopy.addEventListener('click', function(){ if(current) copy(current.body, this); });
-  dToc.addEventListener('click', function(e){
-    var a = e.target.closest('a[data-sec]');
-    if(!a || !current) return;
-    e.preventDefault();
-    var name = current.name, idx = +a.dataset.sec;
-    openReader(name, 'drawer');
-    var heads = rBody.querySelectorAll('h2');
-    if(heads[idx]) heads[idx].scrollIntoView({ block: 'start' });
-  });
-
   /* ── 全屏阅读 ── */
   var reader = document.getElementById('reader');
   var rScroll = document.getElementById('r-scroll'), rBody = document.getElementById('r-body');
@@ -714,7 +604,7 @@ footer{padding:var(--sp-8) 0 var(--sp-9)}
   var rCopy = document.getElementById('r-copy');
   var rTitle = document.getElementById('r-title');
   var rToc = document.getElementById('r-toc'), rProgress = document.getElementById('r-progress');
-  var reading = null, fromDrawer = false, pushed = false;
+  var reading = null, pushed = false, lastFocus = null;
 
   function buildToc(){
     [].forEach.call(rBody.querySelectorAll('h2'), function(h, i){
@@ -741,10 +631,10 @@ footer{padding:var(--sp-8) 0 var(--sp-9)}
     rProgress.style.width = (max > 0 ? Math.min(100, (rScroll.scrollTop / max) * 100) : 0) + '%';
   }
 
-  function openReader(name, from){
+  function openReader(name, trigger){
     var s = byName[name]; if(!s) return;
     reading = s;
-    fromDrawer = from === 'drawer';
+    lastFocus = trigger || document.activeElement;
     reader.classList.add('on');
     reader.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -768,12 +658,10 @@ footer{padding:var(--sp-8) 0 var(--sp-9)}
     reader.classList.remove('on');
     reader.setAttribute('aria-hidden', 'true');
     reading = null;
-    if(!drawer.classList.contains('on')) document.body.style.overflow = '';
+    document.body.style.overflow = '';
     if(back !== false && pushed){ pushed = false; history.back(); }
-    if(!fromDrawer){
-      if(lastFocus && lastFocus.focus) lastFocus.focus();
-    } else { drawer.focus(); }
-    fromDrawer = false;
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+    lastFocus = null;
   }
   document.getElementById('r-back').addEventListener('click', function(){ closeReader(); });
   document.getElementById('r-close').addEventListener('click', function(){ closeReader(); });
@@ -785,26 +673,26 @@ footer{padding:var(--sp-8) 0 var(--sp-9)}
     else if(reader.classList.contains('on')){ closeReader(false); pushed = false; }
   });
 
-  /* 卡片点开抽屉；「全文」直接进阅读页 */
+  /* 卡片：点空白进全文，点「复制」只复制 */
   document.addEventListener('click', function(e){
     var c = e.target.closest('[data-copy]');
     if(c){ e.stopPropagation(); copy(byName[c.dataset.copy].body, c); return; }
-    var o = e.target.closest('[data-open]');
-    if(o){ e.stopPropagation(); openReader(o.dataset.open, 'card'); return; }
     var cardEl = e.target.closest('.card');
-    if(cardEl){ openDrawer(cardEl.querySelector('[data-open]').dataset.open, cardEl); }
+    if(cardEl) openReader(cardEl.dataset.name, cardEl);
   });
 
   document.addEventListener('keydown', function(e){
-    if(e.key !== 'Escape') return;
-    if(reader.classList.contains('on')) closeReader();
-    else if(drawer.classList.contains('on')) closeDrawer();
+    if(e.key === 'Escape' && reader.classList.contains('on')) closeReader();
+    if((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('card')){
+      e.preventDefault();
+      openReader(e.target.dataset.name, e.target);
+    }
   });
 
   /* 焦点锁在弹层内 */
   document.addEventListener('keydown', function(e){
     if(e.key !== 'Tab') return;
-    var scope = reader.classList.contains('on') ? reader : (drawer.classList.contains('on') ? drawer : null);
+    var scope = reader.classList.contains('on') ? reader : null;
     if(!scope) return;
     var items = [].slice.call(scope.querySelectorAll('button, [href], input, [tabindex]:not([tabindex="-1"])'))
       .filter(function(n){ return n.offsetParent !== null; });
