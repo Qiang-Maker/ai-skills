@@ -478,7 +478,7 @@ footer{padding:var(--sp-8) 0 var(--sp-9)}
       '<p>' + esc(s.desc) + '</p>' +
       '<div class="card-foot">' +
         '<span class="meta tag"><i class="dot g' + g.i + '"></i>' + esc(s.group.replace('（写进 AGENTS.md）', '')) + '</span>' +
-        '<span class="meta num">' + s.chars + ' 字 · ' + s.pages + ' 页</span>' +
+        '<span class="meta num">' + s.chars + ' 字</span>' +
         '<button class="btn btn--ghost btn--sm" data-copy="' + s.name + '" type="button">复制</button>' +
       '</div>';
     return c;
@@ -641,8 +641,7 @@ footer{padding:var(--sp-8) 0 var(--sp-9)}
     rKicker.textContent = s.group;
     rH1.textContent = s.title;
     rDesc.textContent = s.desc;
-    rMeta.innerHTML = '<span>' + s.no + '</span><span>' + esc(s.name) + '</span><span>' + s.chars + ' 字</span><span>' +
-      s.pages + ' 个课件页</span>';
+    rMeta.innerHTML = '<span>' + s.no + '</span><span>' + esc(s.name) + '</span><span>' + s.chars + ' 字</span>';
     rTitle.textContent = s.title;
     rCopy.textContent = '复制 Skill';
     rCopy.classList.remove('done');
