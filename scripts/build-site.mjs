@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env node
+#!/usr/bin/env node
 // 从 skills/*/SKILL.md + catalog.json 生成 docs/index.html（单文件，无构建依赖）
 //
 // 用法：node scripts/build-site.mjs
@@ -6,6 +6,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
@@ -19,17 +20,22 @@ function readBody(file) {
   return raw.replace(/^---\n[\s\S]*?\n---\n\n/, '').trim();
 }
 
-const skills = catalog.skills.map((s, i) => ({
-  no: String(i + 1).padStart(2, '0'),
-  name: s.name,
-  title: s.title,
-  group: s.category,
-  desc: s.description,
-  chars: s.chars,
-  pages: s.coursePages.length,
-  file: s.file,
-  body: readBody(s.file),
-}));
+const skills = catalog.skills.map((s, i) => {
+  const body = readBody(s.file);
+  // 字数按「实际展示的正文」算（去掉重复的 H1），改 SKILL.md 后自动跟上
+  const shown = body.replace(/^#\s+.*\n+/, '');
+  return {
+    no: String(i + 1).padStart(2, '0'),
+    name: s.name,
+    title: s.title,
+    group: s.category,
+    desc: s.description,
+    chars: shown.length,
+    pages: s.coursePages.length,
+    file: s.file,
+    body,
+  };
+});
 
 const GROUP_META = {
   '站点与获客': { en: 'Growth & GEO', i: 1 },
@@ -56,7 +62,7 @@ const DATA = JSON.stringify({ groups, total: skills.length, syncedAt: catalog.sy
 
 const CSS = `
 :root{
-  --paper:#fbfbf8; --card:#fff; --ink:#111a20; --muted:#68757a;
+  --paper:#fbfbf8; --card:#fff; --ink:#111a20; --muted:#5a666b;
   --line:rgba(26,43,50,.14); --line-strong:rgba(26,43,50,.28);
   --blue:#286cbb; --blue-soft:rgba(40,108,187,.07); --signal:#f4d91b;
   --green:#2c7a52; --purple:#8983e3; --wash:#f3f2ec;
@@ -178,8 +184,10 @@ main{padding:var(--sp-7) 0 var(--sp-9);scroll-margin-top:180px}
 .card{animation:cardIn .3s ease both}
 @keyframes cardIn{from{opacity:0}to{opacity:1}}
 
-.card{position:relative;display:flex;flex-direction:column;gap:var(--sp-3);height:100%;padding:var(--sp-5) var(--sp-5) var(--sp-4);
-  background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);transition:.2s;cursor:pointer}
+.card{position:relative;display:flex;flex-direction:column;height:100%;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);transition:.2s}
+.card-body{display:flex;flex:1;flex-direction:column;gap:var(--sp-3);padding:var(--sp-5) var(--sp-5) 0;color:inherit}
+.card-body:focus-visible{outline:2px solid var(--blue);outline-offset:-2px;border-radius:var(--r-md)}
 .card:hover{transform:translateY(-2px);border-color:rgba(40,108,187,.5);box-shadow:0 16px 34px -24px rgba(17,26,32,.55)}
 .card:hover .card-no{color:var(--blue)}
 .card:hover h3{color:var(--blue)}
@@ -189,7 +197,7 @@ main{padding:var(--sp-7) 0 var(--sp-9);scroll-margin-top:180px}
 .card h3{margin:0;font-size:var(--fs-17);line-height:1.45;font-weight:700;letter-spacing:.01em}
 .card p{margin:0;font-size:var(--fs-13);line-height:1.7;color:var(--muted);
   display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.card-foot{margin-top:auto;display:flex;align-items:center;gap:var(--sp-2);padding-top:var(--sp-3);border-top:1px dashed var(--line)}
+.card-foot{margin-top:auto;display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-3) var(--sp-5) var(--sp-4);border-top:1px dashed var(--line)}
 .card-foot .num{white-space:nowrap}
 .card-foot .btn{margin-left:auto}
 .meta{font:500 var(--fs-11)/1 var(--mono);color:var(--muted);letter-spacing:.06em}
@@ -241,16 +249,16 @@ footer{padding:var(--sp-8) 0 var(--sp-9)}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 
 /* back to top */
-.to-top{position:fixed;right:26px;bottom:26px;z-index:50;width:40px;height:40px;
-  border:1px solid var(--line-strong);background:rgba(251,251,248,.97);backdrop-filter:blur(8px);
-  display:grid;place-items:center;opacity:0;pointer-events:none;transform:translateY(8px);transition:.2s}
-.to-top.on{opacity:1;pointer-events:auto;transform:none}
-.to-top:hover{border-color:var(--ink)}
+.to-top{margin-left:var(--sp-2);width:30px;height:30px;flex:none;border-radius:var(--r-sm);
+  border:1px solid var(--line);background:transparent;color:var(--muted);
+  display:grid;place-items:center;font-size:14px;line-height:1;transition:.16s}
+.to-top:hover{border-color:var(--line-strong);background:var(--wash);color:var(--ink)}
 
 /* reader：全屏阅读 */
 .reader{position:fixed;inset:0;z-index:80;background:var(--paper);display:flex;flex-direction:column;
-  opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s ease,transform .2s ease}
-.reader.on{opacity:1;pointer-events:auto;transform:none}
+  opacity:0;pointer-events:none;visibility:hidden;transform:translateY(10px);
+  transition:opacity .2s ease,transform .2s ease,visibility 0s .2s}
+.reader.on{opacity:1;pointer-events:auto;visibility:visible;transform:none;transition-delay:0s}
 .reader:focus{outline:none}
 .r-bar{flex:none;height:64px;display:flex;align-items:center;gap:var(--sp-4);padding:0 var(--sp-5);
   border-bottom:1px solid var(--line);background:rgba(251,251,248,.97);backdrop-filter:blur(10px)}
@@ -294,8 +302,17 @@ footer{padding:var(--sp-8) 0 var(--sp-9)}
 
 
 
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+}
+
 @media(max-width:720px){
   .nav{display:none}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{white-space:nowrap}
+  .count{flex:none}
   .hero .wrap{padding-top:var(--sp-8)}
   .index{display:none}
   .stat{flex-basis:50%}
@@ -323,31 +340,60 @@ const JS = `
     return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
 
-  /* 极简 markdown：标题、列表、粗体、行内代码 */
+  /* 极简 markdown：标题、嵌套列表、引用块、粗体、行内代码 */
   function md(src){
     var lines = src.split('\\n');
-    var out = [], list = null;
-    function closeList(){ if(list){ out.push('</' + list + '>'); list = null; } }
+    var out = [], stack = [];
+    function closeLi(){
+      var t = stack[stack.length - 1];
+      if(t && t.open){ out.push('</li>'); t.open = false; }
+    }
+    function closeList(){
+      closeLi();
+      var t = stack.pop();
+      if(t) out.push('</' + t.type + '>');
+    }
+    function closeAll(){ while(stack.length) closeList(); }
+    function openList(type, indent){
+      out.push('<' + type + '>');
+      stack.push({ type: type, indent: indent, open: false });
+    }
     lines.forEach(function(raw){
       var line = raw.replace(/\\s+$/,'');
-      if(!line.trim()){ closeList(); return; }
+      var text = line.trim();
+      if(!text) return;
       var m;
-      if((m = line.match(/^(#{1,3})\\s+(.*)$/))){
-        closeList();
+      if((m = text.match(/^(#{1,3})\\s+(.*)$/))){
+        closeAll();
         var lv = m[1].length;
         out.push('<h' + lv + '>' + inline(m[2]) + '</h' + lv + '>');
-      } else if((m = line.match(/^\\s*[-*]\\s+(.*)$/))){
-        if(list !== 'ul'){ closeList(); out.push('<ul>'); list = 'ul'; }
-        out.push('<li>' + inline(m[1]) + '</li>');
-      } else if((m = line.match(/^\\s*\\d+[.、]\\s+(.*)$/))){
-        if(list !== 'ol'){ closeList(); out.push('<ol>'); list = 'ol'; }
-        out.push('<li>' + inline(m[1]) + '</li>');
-      } else {
-        closeList();
-        out.push('<p>' + inline(line) + '</p>');
+        return;
       }
+      if((m = text.match(/^>\\s?(.*)$/))){
+        closeAll();
+        out.push('<blockquote><p>' + inline(m[1]) + '</p></blockquote>');
+        return;
+      }
+      if((m = line.match(/^(\\s*)([-*]|\\d+[.、])\\s+(.*)$/))){
+        var indent = m[1].replace(/\\t/g, '  ').length;
+        var type = /^\\d/.test(m[2]) ? 'ol' : 'ul';
+        while(stack.length && indent < stack[stack.length - 1].indent) closeList();
+        var top = stack[stack.length - 1];
+        if(!top || indent > top.indent){
+          openList(type, indent);
+        } else if(top.type !== type){
+          closeList();
+          openList(type, indent);
+        }
+        closeLi();
+        out.push('<li>' + inline(m[3]));
+        stack[stack.length - 1].open = true;
+        return;
+      }
+      closeAll();
+      out.push('<p>' + inline(text) + '</p>');
     });
-    closeList();
+    closeAll();
     return out.join('');
   }
   function inline(s){
@@ -368,16 +414,15 @@ const JS = `
   function card(s){
     var c = el('article','card');
     var g = groupIndex[s.group] || { i: 1 };
-    c.tabIndex = 0;
-    c.setAttribute('role', 'link');
-    c.setAttribute('aria-label', '读全文：' + s.title);
     c.dataset.group = s.group;
     c.dataset.name = s.name;
     c.dataset.search = (s.title + ' ' + s.name + ' ' + s.desc + ' ' + s.body).toLowerCase();
     c.innerHTML =
-      '<div class="card-top"><span class="card-no">' + s.no + '</span><span class="card-slug">' + esc(s.name) + '</span></div>' +
-      '<h3>' + esc(s.title) + '</h3>' +
-      '<p>' + esc(s.desc) + '</p>' +
+      '<a class="card-body" href="#skill/' + encodeURIComponent(s.name) + '">' +
+        '<div class="card-top"><span class="card-no">' + s.no + '</span><span class="card-slug">' + esc(s.name) + '</span></div>' +
+        '<h3>' + esc(s.title) + '</h3>' +
+        '<p>' + esc(s.desc) + '</p>' +
+      '</a>' +
       '<div class="card-foot">' +
         '<span class="meta tag"><i class="dot g' + g.i + '"></i>' + esc(s.group.replace('（写进 AGENTS.md）', '')) + '</span>' +
         '<span class="meta num">' + s.chars + ' 字</span>' +
@@ -401,9 +446,10 @@ const JS = `
   var activeGroup = 'all', keyword = '';
   function apply(){
     var shown = 0, delay = 0;
+    var terms = keyword ? keyword.split(/\\s+/).filter(Boolean) : [];
     allCards.forEach(function(c){
       var okG = activeGroup === 'all' || c.dataset.group === activeGroup;
-      var okK = !keyword || c.dataset.search.indexOf(keyword) >= 0;
+      var okK = !terms.length || terms.some(function(t){ return c.dataset.search.indexOf(t) >= 0; });
       var ok = okG && okK;
       c.style.display = ok ? '' : 'none';
       if(ok){
@@ -411,7 +457,11 @@ const JS = `
         shown++;
       }
     });
-    [].forEach.call(chipBar.children, function(x){ x.classList.toggle('on', x.dataset.group === activeGroup); });
+    [].forEach.call(chipBar.children, function(x){
+      var on = x.dataset.group === activeGroup;
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
     countEl.textContent = shown === DATA.total ? (DATA.total + ' SKILLS') : (shown + ' / ' + DATA.total + ' SKILLS');
     emptyEl.classList.toggle('on', shown === 0);
   }
@@ -506,7 +556,7 @@ const JS = `
   var rCopy = document.getElementById('r-copy');
   var rTitle = document.getElementById('r-title');
   var rToc = document.getElementById('r-toc'), rProgress = document.getElementById('r-progress');
-  var reading = null, pushed = false, lastFocus = null;
+  var reading = null, pushedByPage = false, lastFocus = null;
 
   function buildToc(){
     [].forEach.call(rBody.querySelectorAll('h2'), function(h, i){
@@ -525,11 +575,12 @@ const JS = `
     var links = [].slice.call(rToc.querySelectorAll('a'));
     if(!links.length) return;
     var heads = [].slice.call(rBody.querySelectorAll('h2'));
-    var y = rScroll.scrollTop + 110;
+    var box = rScroll.getBoundingClientRect();
     var idx = 0;
-    heads.forEach(function(h, i){ if(h.offsetTop <= y) idx = i; });
-    links.forEach(function(a, i){ a.classList.toggle('on', i === idx); });
+    heads.forEach(function(h, i){ if(h.getBoundingClientRect().top - box.top <= 110) idx = i; });
     var max = rScroll.scrollHeight - rScroll.clientHeight;
+    if(max > 0 && rScroll.scrollTop >= max - 2) idx = heads.length - 1;
+    links.forEach(function(a, i){ a.classList.toggle('on', i === idx); });
     rProgress.style.width = (max > 0 ? Math.min(100, (rScroll.scrollTop / max) * 100) : 0) + '%';
   }
 
@@ -537,6 +588,7 @@ const JS = `
     var s = byName[name]; if(!s) return;
     reading = s;
     lastFocus = trigger || document.activeElement;
+    reader.inert = false;
     reader.classList.add('on');
     reader.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -552,15 +604,25 @@ const JS = `
     buildToc();
     rScroll.scrollTop = 0;
     trackToc();
-    if(!pushed){ history.pushState({ skill: name }, '', '#skill/' + name); pushed = true; }
+    if(!pushedByPage && location.hash !== '#skill/' + name){
+      history.pushState({ skill: name }, '', '#skill/' + name);
+      pushedByPage = true;
+    }
     reader.focus();
   }
   function closeReader(back){
     reader.classList.remove('on');
+    reader.inert = true;
     reader.setAttribute('aria-hidden', 'true');
     reading = null;
     document.body.style.overflow = '';
-    if(back !== false && pushed){ pushed = false; history.back(); }
+    if(back !== false && pushedByPage){
+      pushedByPage = false;
+      history.back();
+    } else {
+      if(back === false) pushedByPage = false;
+      if(location.hash.indexOf('#skill/') === 0) history.replaceState(null, '', location.pathname + location.search);
+    }
     if(lastFocus && lastFocus.focus) lastFocus.focus();
     lastFocus = null;
   }
@@ -570,24 +632,29 @@ const JS = `
   rScroll.addEventListener('scroll', trackToc, { passive: true });
   window.addEventListener('popstate', function(){
     var m = location.hash.match(/^#skill\\/(.+)$/);
-    if(m){ pushed = true; openReader(decodeURIComponent(m[1]), 'url'); }
-    else if(reader.classList.contains('on')){ closeReader(false); pushed = false; }
+    if(m){
+      var n = m[1];
+      try { n = decodeURIComponent(m[1]); } catch(e){}
+      if(byName[n]) openReader(n, 'url');
+      else closeReader(false);
+    } else if(reader.classList.contains('on')){
+      closeReader(false);
+    }
   });
 
-  /* 卡片：点空白进全文，点「复制」只复制 */
+  /* 卡片：链接进全文（中键可新标签），「复制」只复制 */
   document.addEventListener('click', function(e){
+    if(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var c = e.target.closest('[data-copy]');
     if(c){ e.stopPropagation(); copy(byName[c.dataset.copy].body, c); return; }
+    var a = e.target.closest('a.card-body');
+    if(a){ e.preventDefault(); openReader(a.closest('.card').dataset.name, a); return; }
     var cardEl = e.target.closest('.card');
-    if(cardEl) openReader(cardEl.dataset.name, cardEl);
+    if(cardEl){ e.preventDefault(); openReader(cardEl.dataset.name, cardEl); }
   });
 
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape' && reader.classList.contains('on')) closeReader();
-    if((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('card')){
-      e.preventDefault();
-      openReader(e.target.dataset.name, e.target);
-    }
   });
 
   /* 焦点锁在弹层内 */
@@ -603,11 +670,18 @@ const JS = `
     else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
   });
 
-  /* 带 #skill/xxx 进来直接打开 */
-  if(/^#skill\\//.test(location.hash)){ pushed = true; openReader(decodeURIComponent(location.hash.slice(7)), 'url'); }
-
   apply();
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* 带 #skill/xxx 进来直接打开（放在初始化之后，坏哈希不影响其它功能） */
+  reader.inert = true;
+  if(/^#skill\\//.test(location.hash)){
+    var m0 = location.hash.match(/^#skill\\/(.+)$/);
+    var n0 = m0 ? m0[1] : '';
+    try { n0 = decodeURIComponent(n0); } catch(e){}
+    if(byName[n0]) openReader(n0, 'url');
+    else history.replaceState(null, '', location.pathname + location.search);
+  }
 
   /* 顶栏 / hero 目录：和 chips 共用同一套筛选状态 */
   document.addEventListener('click', function(e){
@@ -619,15 +693,14 @@ const JS = `
   });
 
   /* 回到顶部 */
-  var top = document.getElementById('to-top');
-  function onScroll(){ top.classList.toggle('on', window.scrollY > 700); }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  top.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
-  onScroll();
+  var toTopBtn = document.getElementById('to-top');
+  toTopBtn.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
 })();
 `;
 
-const chips = ['<button class="chip on" data-group="all" type="button">全部</button>']
+const totalChars = skills.reduce((n, s) => n + s.chars, 0);
+
+const chips = ['<button class="chip on" data-group="all" type="button" aria-pressed="true">全部</button>']
   .concat(groups.map((g) => `<button class="chip" data-group="${g.name}" type="button">${g.name}</button>`))
   .join('');
 
@@ -658,7 +731,7 @@ const html = `<!doctype html>
       <a href="#how">怎么用</a>
     </nav>
     <a class="btn btn--ghost btn--pill" href="https://github.com/Qiang-Maker/ai-skills" target="_blank" rel="noopener">
-      <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      <svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
       GitHub
     </a>
   </div>
@@ -684,25 +757,26 @@ const html = `<!doctype html>
     <div class="stats">
       <div class="stat"><b>${skills.length}</b><span>Skills</span></div>
       <div class="stat"><b>${groups.length}</b><span>Groups</span></div>
-      <div class="stat"><b>${skills.reduce((n, s) => n + s.pages, 0)}</b><span>Course Pages</span></div>
-      <div class="stat"><b>0</b><span>Dependencies</span></div>
+      <div class="stat"><b>${totalChars.toLocaleString('en-US')}</b><span>Characters</span></div>
+      <div class="stat"><b>1</b><span>File</span></div>
     </div>
   </div>
 </section>
 
 <div class="controls">
   <div class="wrap">
-    <label class="search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="搜：SEO、成本、注入、记忆、缓存…" autocomplete="off">
+    <label class="search" for="q">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="搜：SEO、成本、注入、记忆、缓存…" autocomplete="off" aria-label="搜索 Skill">
     </label>
     <div class="chips" id="chips">${chips}</div>
-    <span class="count" id="count">${skills.length} SKILLS</span>
+    <span class="count" id="count" aria-live="polite">${skills.length} SKILLS</span>
+    <button class="to-top" id="to-top" type="button" aria-label="回到顶部" title="回到顶部">↑</button>
   </div>
 </div>
 
 <main class="wrap cards" id="all-groups"></main>
-<div class="empty" id="empty">没有匹配的 Skill，换个关键词试试。</div>
+<div class="empty" id="empty" role="status">没有匹配的 Skill，换个关键词试试。</div>
 
 <section class="band" id="how">
   <div class="wrap">
@@ -753,7 +827,7 @@ const html = `<!doctype html>
     </div>
   </div>
 </footer>
-<button class="btn btn--icon to-top" id="to-top" type="button" aria-label="回到顶部">↑</button>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="r-h1" aria-hidden="true" tabindex="-1">
@@ -791,9 +865,9 @@ fs.mkdirSync(path.dirname(OUT), { recursive: true });
 try {
   new vm.Script(JS, { filename: 'index.inline.js' });
 } catch (e) {
-  fs.writeFileSync(path.join(OUT, '..', '.inline-debug.js'), JS, 'utf8');
+  fs.writeFileSync(path.join(os.tmpdir(), 'ai-skills-inline-debug.js'), JS, 'utf8');
   console.error('内联脚本语法错误，页面会白屏：' + e.message + '（脚本已存到 docs/.inline-debug.js 便于定位）');
   process.exit(1);
 }
 fs.writeFileSync(OUT, html, 'utf8');
-console.log(`wrote ${path.relative(ROOT, OUT)}  ${(html.length / 1024).toFixed(1)} KB  ${skills.length} skills / ${groups.length} groups`);
+console.log(`wrote ${path.relative(ROOT, OUT)}  ${(Buffer.byteLength(html) / 1024).toFixed(1)} KB  ${skills.length} skills / ${groups.length} groups`);

@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env node
+#!/usr/bin/env node
 // 从 itshen/learn-ai 的 slides/skill-data.js 重新生成 skills/ 与 README 目录表。
 //
 // 用法：
@@ -156,10 +156,19 @@ async function main() {
     fs.writeFileSync(path.join(dir, 'SKILL.md'), formatSkill(m, SKILLS[m.key]), 'utf8');
   }
 
-  // 清掉 MAP 里已不存在的旧目录，避免改名后留垃圾
+  // 不在 MAP 里的目录：默认只提示，不删（可能是自己加的 skill）
+  // 需要清理由改名产生的旧目录时，显式加 --clean
   const keep = new Set(MAP.map((m) => m.slug));
-  for (const name of fs.readdirSync(path.join(ROOT, 'skills'))) {
-    if (!keep.has(name)) fs.rmSync(path.join(ROOT, 'skills', name), { recursive: true, force: true });
+  const clean = process.argv.includes('--clean');
+  const extras = fs.readdirSync(path.join(ROOT, 'skills')).filter((name) => !keep.has(name));
+  if (extras.length) {
+    console.log('保留 ' + extras.length + ' 个不在 MAP 里的目录：' + extras.join(', '));
+    if (clean) {
+      for (const name of extras) {
+        fs.rmSync(path.join(ROOT, 'skills', name), { recursive: true, force: true });
+        console.log('已删除（--clean）: ' + name);
+      }
+    }
   }
 
   const pageMap = new Map();
